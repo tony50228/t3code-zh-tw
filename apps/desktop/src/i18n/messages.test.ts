@@ -14,6 +14,8 @@ const REPRESENTATIVE_DESKTOP_ZH_TW: Readonly<Record<string, string>> = {
   a4bf583403a4125b: "結束",
 };
 
+const INTENTIONAL_KEEP_ENGLISH_KEYS: ReadonlySet<string> = new Set(["b6e5b31255e011c5"]);
+
 function extractIcuVariables(message: string): string[] {
   const names = new Set<string>();
   const pattern = /\{([A-Za-z0-9_]+)(?:\s*,|\s*\})/g;
@@ -57,6 +59,7 @@ describe("desktop i18n zh-TW", () => {
     assert.deepStrictEqual(new Set(Object.keys(zhTwRecord)), new Set(enKeys));
 
     const translatedKeys: string[] = [];
+    const untranslatedKeys: string[] = [];
     for (const key of enKeys) {
       assert.strictEqual(typeof zhTwRecord[key], "string");
       assert.deepStrictEqual(
@@ -66,13 +69,15 @@ describe("desktop i18n zh-TW", () => {
       );
       if (zhTwRecord[key] !== enRecord[key]) {
         translatedKeys.push(key);
+      } else {
+        untranslatedKeys.push(key);
       }
     }
 
-    assert.deepStrictEqual(
-      new Set(translatedKeys),
-      new Set(Object.keys(REPRESENTATIVE_DESKTOP_ZH_TW)),
-    );
+    assert.strictEqual(enKeys.length, 132);
+    assert.strictEqual(translatedKeys.length, 131);
+    assert.deepStrictEqual(new Set(untranslatedKeys), INTENTIONAL_KEEP_ENGLISH_KEYS);
+    assert.strictEqual(zhTwRecord.b6e5b31255e011c5, "OK");
     for (const [key, expected] of Object.entries(REPRESENTATIVE_DESKTOP_ZH_TW)) {
       assert.strictEqual(zhTwRecord[key], expected);
     }
@@ -97,8 +102,8 @@ describe("desktop i18n zh-TW", () => {
       assert.strictEqual(m(msg("File", { $context: "menu bar title" })), "檔案");
       assert.strictEqual(m(msg("Settings...")), "設定…");
       assert.strictEqual(m(msg("Exit", { $context: "File menu item, quits the app" })), "結束");
-      // Untranslated English seed with interpolation stays intact in zh-TW.
-      assert.strictEqual(m(msg("About {appName}"), { appName: "T3 Code" }), "About T3 Code");
+      // Translated desktop string with interpolation formats variables in zh-TW.
+      assert.strictEqual(m(msg("About {appName}"), { appName: "T3 Code" }), "關於 T3 Code");
       // Missing key falls back to English source and formats variables.
       assert.strictEqual(
         m(msg("Unregistered desktop string {target}"), { target: "Menu" }),
