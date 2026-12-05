@@ -6,7 +6,7 @@ import {
   updateClientSettings,
 } from "../hooks/useSettings";
 import { initializeI18n } from "./initializeI18n";
-import { DEFAULT_LOCALE, resolveWebLocaleSelection } from "./locales";
+import { DEFAULT_LOCALE, resolveWebLocaleSelection, SUPPORTED_LOCALES } from "./locales";
 import { setActiveLocale } from "./messages";
 
 type LocaleTranslations = Awaited<ReturnType<typeof getTranslationsSnapshot>>;
@@ -64,9 +64,22 @@ function activateLocale(locale: string): void {
   for (const listener of listeners) listener();
 }
 
+function preferredSystemLanguages(): ReadonlyArray<string> {
+  // Packaged desktop pins `navigator.languages` to en-US, while `getSystemLocale()` is regional/time only.
+  try {
+    const desktopLanguages = window.desktopBridge?.getPreferredSystemLanguages?.();
+    return desktopLanguages?.length ? desktopLanguages : navigator.languages;
+  } catch {
+    return navigator.languages;
+  }
+}
+
 function applyLanguageSetting(): void {
-  // Not desktopBridge.getSystemLocale(): that is the regional/time locale, not the UI language.
-  requestedLocale = resolveWebLocaleSelection(getClientSettings().language, navigator.languages);
+  const language = getClientSettings().language;
+  requestedLocale = resolveWebLocaleSelection(
+    language,
+    SUPPORTED_LOCALES.includes(language) ? navigator.languages : preferredSystemLanguages(),
+  );
   void whenLocaleReady();
 }
 

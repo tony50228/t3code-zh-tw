@@ -135,6 +135,19 @@ describe("ClientSettings terminal close confirmation", () => {
   });
 });
 
+describe("ClientSettings language preference", () => {
+  it("defaults legacy settings without language to English and preserves zh-TW and system", () => {
+    expect(decodeClientSettings({}).language).toBe("en");
+    expect(encodeClientSettings(decodeClientSettings({ language: "zh-TW" })).language).toBe(
+      "zh-TW",
+    );
+    expect(encodeClientSettings(decodeClientSettings({ language: "system" })).language).toBe(
+      "system",
+    );
+    expect(decodeClientSettingsPatch({ language: "zh-TW" })).toEqual({ language: "zh-TW" });
+  });
+});
+
 describe("ServerSettings usage price overrides", () => {
   const prices = { inputCostPerMillionTokens: 2, outputCostPerMillionTokens: 8 };
 
