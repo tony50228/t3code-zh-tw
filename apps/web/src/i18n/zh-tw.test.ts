@@ -11,6 +11,84 @@ const REPRESENTATIVE_ZH_TW: Readonly<Record<string, string>> = {
   "60e47b3da5901619": "設定 · {section}",
 };
 
+const INCREMENTAL_REPRESENTATIVE_ZH_TW: Readonly<Record<string, string>> = {
+  cbcae4b40060acdb: "正在與此環境配對",
+  edf393ff951b533a: "歡迎使用 T3 Code",
+  "7f1520773b596b7a": "{count, plural, other {已匯入 {count} 個對話串}}",
+  a6ec9f054ea34962: "色彩與主題",
+  "8d7f3714a5b7e094": "玻璃不透明度",
+  "9a7d2f935254da1f": "新增專案以開始您的第一個對話串。",
+  "282c2a1c64ead62d": "檢出 {term, select, mr {Merge Request} cr {變更請求} other {Pull Request}}",
+  "030b98b5a873a78a": "工作樹已就緒",
+  "8aa6404c8018ea67": "T3 Code 首頁",
+  "2eb493c9e7a5fe9a": "將 Pull Request 連結至對話串",
+  "9d9d32b401d2931a": "{count, plural, other {{count} 個終端機程序執行中}}",
+};
+
+const MIN_TRANSLATED_KEYS = 405;
+
+const FORBIDDEN_SIMPLIFIED_TERMS = [
+  "默認",
+  "設置",
+  "文件夾",
+  "信息",
+  "軟件",
+  "硬件",
+  "進程",
+  "服務器",
+  "內存",
+  "寬帶",
+  "網絡",
+  "回車",
+  "鼠標",
+  "光標",
+  "粘貼",
+  "剪切",
+  "打印",
+  "菜單",
+  "窗口",
+  "鏈接",
+  "緩存",
+  "數據庫",
+  "字符串",
+  "字符",
+  "字節",
+  "正則表達式",
+  "加載",
+  "卸載",
+  "交互",
+] as const;
+
+function hasUnescapedPluralHash(message: string): boolean {
+  const withoutEscapedLiterals = message.replaceAll("''", "").replaceAll(/'[^']*'/g, "");
+  return withoutEscapedLiterals.includes("#");
+}
+
+function findForbiddenTerms(enValue: string, zhTwValue: string): string[] {
+  const found: string[] = [];
+  for (const term of FORBIDDEN_SIMPLIFIED_TERMS) {
+    if (zhTwValue.includes(term)) found.push(term);
+  }
+  if (zhTwValue.includes("登錄") && !/(登錄檔|登錄編輯程式|登錄機碼)/.test(zhTwValue)) {
+    found.push("登錄");
+  }
+  if (
+    zhTwValue.includes("項目") &&
+    /\bprojects?\b/i.test(enValue) &&
+    !/\bitems?\b/i.test(enValue)
+  ) {
+    found.push("項目");
+  }
+  if (
+    zhTwValue.includes("文件") &&
+    /\bfiles?\b/i.test(enValue) &&
+    !/\b(doc|docs|document|documents|documentation)\b/i.test(enValue)
+  ) {
+    found.push("文件");
+  }
+  return found;
+}
+
 function extractIcuVariables(message: string): string[] {
   const names = new Set<string>();
   const pattern = /\{([A-Za-z0-9_]+)(?:\s*,|\s*\})/g;
@@ -53,16 +131,24 @@ describe("Web zh-TW catalog", () => {
     for (const key of enKeys) {
       const enValue = enRecord[key];
       const zhTwValue = zhTwRecord[key];
-      if (JSON.stringify(zhTwValue) !== JSON.stringify(enValue)) {
+      const isTranslated = JSON.stringify(zhTwValue) !== JSON.stringify(enValue);
+      if (isTranslated) {
         translatedKeys.push(key);
       }
 
       if (typeof enValue === "string") {
         expect(typeof zhTwValue).toBe("string");
-        expect(extractIcuVariables(zhTwValue as string)).toEqual(extractIcuVariables(enValue));
+        const zhTwText = zhTwValue as string;
+        expect(extractIcuVariables(zhTwText)).toEqual(extractIcuVariables(enValue));
         if (enValue.includes(", plural,")) {
           pluralEntryCount += 1;
-          expect(zhTwValue as string).toContain(", plural,");
+          expect(zhTwText).toContain(", plural,");
+          if (isTranslated) {
+            expect(hasUnescapedPluralHash(zhTwText)).toBe(false);
+          }
+        }
+        if (isTranslated) {
+          expect(findForbiddenTerms(enValue, zhTwText)).toEqual([]);
         }
       } else {
         markupEntryCount += 1;
@@ -70,8 +156,11 @@ describe("Web zh-TW catalog", () => {
       }
     }
 
-    expect(new Set(translatedKeys)).toEqual(new Set(Object.keys(REPRESENTATIVE_ZH_TW)));
+    expect(translatedKeys.length).toBeGreaterThanOrEqual(MIN_TRANSLATED_KEYS);
     for (const [key, expected] of Object.entries(REPRESENTATIVE_ZH_TW)) {
+      expect(zhTwRecord[key]).toBe(expected);
+    }
+    for (const [key, expected] of Object.entries(INCREMENTAL_REPRESENTATIVE_ZH_TW)) {
       expect(zhTwRecord[key]).toBe(expected);
     }
     expect(markupEntryCount).toBeGreaterThan(0);
