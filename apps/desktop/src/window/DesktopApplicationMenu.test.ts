@@ -6,7 +6,11 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
-import type { DesktopUpdateCheckResult, DesktopUpdateState } from "@t3tools/contracts";
+import {
+  DEFAULT_CLIENT_SETTINGS,
+  type DesktopUpdateCheckResult,
+  type DesktopUpdateState,
+} from "@t3tools/contracts";
 import * as Electron from "electron";
 import { vi } from "vite-plus/test";
 
@@ -17,6 +21,8 @@ vi.mock("electron", () => ({
 import * as ElectronApp from "../electron/ElectronApp.ts";
 import * as ElectronDialog from "../electron/ElectronDialog.ts";
 import * as ElectronMenu from "../electron/ElectronMenu.ts";
+import { applyLanguage } from "../i18n/messages.ts";
+import * as DesktopClientSettings from "../settings/DesktopClientSettings.ts";
 import * as DesktopApplicationMenu from "./DesktopApplicationMenu.ts";
 import * as DesktopConfig from "../app/DesktopConfig.ts";
 import * as DesktopEnvironment from "../app/DesktopEnvironment.ts";
@@ -440,5 +446,65 @@ describe("DesktopApplicationMenu", () => {
         assert.deepStrictEqual(unlabeled, [], platform);
       }
     }),
+  );
+
+  it.effect("renders and rebuilds Windows native menu labels for zh-TW", () =>
+    Effect.gen(function* () {
+      const templates: Array<readonly Electron.MenuItemConstructorOptions[]> = [];
+      const firstBuilt = yield* Deferred.make<void>();
+      const rebuilt = yield* Deferred.make<void>();
+      const layerMenuCapture = Layer.effect(
+        ElectronMenu.ElectronMenu,
+        ElectronMenu.make.pipe(
+          Effect.map((menu) => ({
+            ...menu,
+            setApplicationMenu: (template: readonly Electron.MenuItemConstructorOptions[]) =>
+              Effect.gen(function* () {
+                templates.push(template);
+                if (templates.length === 1) yield* Deferred.succeed(firstBuilt, undefined);
+                if (templates.length === 2) yield* Deferred.succeed(rebuilt, undefined);
+              }),
+          })),
+        ),
+      ).pipe(Layer.provide(Layer.succeed(HostProcess.Platform, "win32")));
+
+      const menuLayer = DesktopApplicationMenu.layer.pipe(
+        Layer.provideMerge(layerMenuCapture),
+        Layer.provideMerge(layerDesktopWindow(yield* Deferred.make<string>())),
+        Layer.provideMerge(layerDesktopUpdates({})),
+        Layer.provideMerge(layerElectronDialog({})),
+        Layer.provideMerge(layerElectronApp),
+        Layer.provideMerge(
+          DesktopClientSettings.layerTest(
+            Option.some({ ...DEFAULT_CLIENT_SETTINGS, language: "zh-TW" }),
+          ),
+        ),
+        Layer.provideMerge(
+          DesktopEnvironment.layer({ ...environmentInput, platform: "win32" }).pipe(
+            Layer.provide(Layer.mergeAll(NodeServices.layer, DesktopConfig.layerTest({}))),
+          ),
+        ),
+      );
+
+      yield* Effect.gen(function* () {
+        const menu = yield* DesktopApplicationMenu.DesktopApplicationMenu;
+        yield* menu.configure;
+        yield* Deferred.await(firstBuilt);
+
+        const zhTwFileMenu = templates[0]?.[0];
+        assert.strictEqual(zhTwFileMenu?.label, "檔案");
+        const zhTwSubmenu = Array.isArray(zhTwFileMenu?.submenu) ? zhTwFileMenu.submenu : [];
+        const settingsItem = zhTwSubmenu.find((item) => item.accelerator === "CmdOrCtrl+,");
+        const exitItem = zhTwSubmenu.find((item) => item.role === "quit");
+        assert.strictEqual(settingsItem?.label, "設定…");
+        assert.strictEqual(exitItem?.label, "結束");
+
+        yield* applyLanguage("en");
+        yield* Deferred.await(rebuilt);
+
+        const enFileMenu = templates[1]?.[0];
+        assert.strictEqual(enFileMenu?.label, "File");
+      }).pipe(Effect.provide(menuLayer));
+    }).pipe(Effect.ensuring(applyLanguage("en").pipe(Effect.provide(layerElectronApp)))),
   );
 });

@@ -12,21 +12,55 @@ const NATIVE_LANGUAGE_NAMES: Readonly<Record<string, string>> = {
   ru: "Русский",
   sv: "Svenska",
   zh: "中文（简体）",
+  "zh-TW": "繁體中文（台灣）",
 };
 
 export function nativeLanguageName(locale: string): string {
   return NATIVE_LANGUAGE_NAMES[locale] ?? locale;
 }
 
-// Our `zh` is Simplified, so Traditional tags only match an exact locale.
-const TRADITIONAL_CHINESE = /^zh[-_](hant|tw|hk|mo)\b/;
+function findSupportedLocale(target: string, supported: ReadonlyArray<string>): string | undefined {
+  return supported.find((locale) => locale.toLowerCase() === target);
+}
+
+function stripBcp47Extensions(subtags: ReadonlyArray<string>): ReadonlyArray<string> {
+  const extensionStart = subtags.findIndex((part) => part.length === 1);
+  return extensionStart === -1 ? subtags : subtags.slice(0, extensionStart);
+}
 
 function matchSupportedLocale(tag: string, supported: ReadonlyArray<string>): string | undefined {
-  const normalized = tag.trim().toLowerCase();
-  const language = normalized.split(/[-_]/)[0];
-  const exact = supported.find((locale) => locale.toLowerCase() === normalized);
-  if (exact || TRADITIONAL_CHINESE.test(normalized)) return exact;
-  return supported.find((locale) => locale.toLowerCase() === language);
+  const normalized = tag.trim().replaceAll("_", "-").toLowerCase();
+  if (!normalized) return undefined;
+
+  const exact = findSupportedLocale(normalized, supported);
+  if (exact) return exact;
+
+  const core = stripBcp47Extensions(normalized.split("-").filter(Boolean));
+  if (core.length === 0) return undefined;
+  const exactCore = findSupportedLocale(core.join("-"), supported);
+  if (exactCore) return exactCore;
+
+  const [language, ...rest] = core;
+  if (language === "zh") {
+    const script = rest.find((part) => /^[a-z]{4}$/.test(part));
+    const region = rest.find((part) => /^[a-z]{2}$|^\d{3}$/.test(part));
+    const isTraditional =
+      script === "hant" ||
+      (script === undefined && (region === "tw" || region === "hk" || region === "mo"));
+    if (isTraditional) {
+      if (region) {
+        const regional = findSupportedLocale(`zh-${region}`, supported);
+        if (regional) return regional;
+      }
+      if (region === "tw" || (script === "hant" && region === undefined)) {
+        return findSupportedLocale("zh-tw", supported);
+      }
+      // Our `zh` is Simplified; unregistered Traditional regions (e.g. zh-HK/zh-MO) fall through.
+      return undefined;
+    }
+  }
+
+  return findSupportedLocale(language!, supported);
 }
 
 /** Saved setting to active locale; "system" and unknown values follow the host's languages. */
