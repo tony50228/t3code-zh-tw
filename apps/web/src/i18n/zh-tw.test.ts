@@ -89,12 +89,94 @@ function findForbiddenTerms(enValue: string, zhTwValue: string): string[] {
   return found;
 }
 
+function collectIcuVariablesInto(message: string, names: Set<string>): void {
+  let i = 0;
+  while (i < message.length) {
+    const ch = message[i];
+    if (ch === "'") {
+      if (message[i + 1] === "'") {
+        i += 2;
+        continue;
+      }
+      if (message[i + 1] === "{" || message[i + 1] === "}" || message[i + 1] === "#") {
+        const nextQuote = message.indexOf("'", i + 1);
+        i = nextQuote === -1 ? message.length : nextQuote + 1;
+        continue;
+      }
+      i += 1;
+      continue;
+    }
+    if (ch !== "{") {
+      i += 1;
+      continue;
+    }
+    // Parse ICU argument `{name}` or `{name, type, ...}`
+    let depth = 1;
+    let j = i + 1;
+    while (j < message.length && depth > 0) {
+      if (message[j] === "'") {
+        if (message[j + 1] === "'") {
+          j += 2;
+          continue;
+        }
+        if (message[j + 1] === "{" || message[j + 1] === "}" || message[j + 1] === "#") {
+          const nq = message.indexOf("'", j + 1);
+          j = nq === -1 ? message.length : nq + 1;
+          continue;
+        }
+        j += 1;
+        continue;
+      }
+      if (message[j] === "{") depth += 1;
+      else if (message[j] === "}") depth -= 1;
+      j += 1;
+    }
+    const inner = message.slice(i + 1, j - 1);
+    const headerMatch = /^\s*([A-Za-z0-9_]+)\s*(?:,\s*([A-Za-z]+)\s*(?:,([\s\S]*))?)?$/.exec(inner);
+    if (headerMatch?.[1]) {
+      names.add(headerMatch[1]);
+      const argType = headerMatch[2];
+      const rest = headerMatch[3];
+      if (rest && (argType === "plural" || argType === "select" || argType === "selectordinal")) {
+        // Recurse into each branch `{...}` body, not the branch keyword itself.
+        let k = 0;
+        while (k < rest.length) {
+          if (rest[k] === "{") {
+            let bDepth = 1;
+            let bEnd = k + 1;
+            while (bEnd < rest.length && bDepth > 0) {
+              if (rest[bEnd] === "'") {
+                if (rest[bEnd + 1] === "'") {
+                  bEnd += 2;
+                  continue;
+                }
+                if (rest[bEnd + 1] === "{" || rest[bEnd + 1] === "}" || rest[bEnd + 1] === "#") {
+                  const nq = rest.indexOf("'", bEnd + 1);
+                  bEnd = nq === -1 ? rest.length : nq + 1;
+                  continue;
+                }
+                bEnd += 1;
+                continue;
+              }
+              if (rest[bEnd] === "{") bDepth += 1;
+              else if (rest[bEnd] === "}") bDepth -= 1;
+              bEnd += 1;
+            }
+            collectIcuVariablesInto(rest.slice(k + 1, bEnd - 1), names);
+            k = bEnd;
+          } else {
+            k += 1;
+          }
+        }
+      }
+    }
+    i = j;
+  }
+}
+
 function extractIcuVariables(message: string): string[] {
   const names = new Set<string>();
-  const pattern = /\{([A-Za-z0-9_]+)(?:\s*,|\s*\})/g;
-  for (const match of message.matchAll(pattern)) {
-    if (match[1]) names.add(match[1]);
-  }
+  collectIcuVariablesInto(message, names);
   return [...names].toSorted();
 }
 

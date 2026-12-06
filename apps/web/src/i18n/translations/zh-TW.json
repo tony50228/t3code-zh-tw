@@ -76,7 +76,7 @@
   "cd03eb1b84271c02": "Agent",
   "bfe1a60f3f9c60fb": "第 {turn} 回合 · {what}",
   "dfdaa6255a416140": "最近 {turns, plural, other {{turns} 個回合}} 的摘要，{textTurns, plural, =0 {不含訊息文字} other {含最後 {textTurns} 個回合的訊息文字}}{truncated, select, yes {（已縮短以符合長度）} other {}}",
-  "260c6b45f52d2f27": "加入您在最近 {textTurns, plural, one {turn} other {{textTurns} 個回合}} 中的訊息與 Agent 回覆文字。",
+  "260c6b45f52d2f27": "加入您在最近 {textTurns, plural, other {{textTurns} 個回合}} 中的訊息與 Agent 回覆文字。",
   "afac52a5cc2dc801": "Could not send your answer. Try again.",
   "79d776428f4d0650": "無法載入此檔案。請重新連線後再試一次。",
   "3ea34cbb1ca5ba9b": "Preview cancelled.",
@@ -3167,7 +3167,7 @@
   "d85822b18e9475df": "Managed by {organization}.",
   "a6dd531d58080010": "Connect to this server to check releases.",
   "314cdccee9c14774": "This server does not support registry lookups. Update it before switching tracks.",
-  "22da1d00403ab2fd": "無法檢查此環境的 npm 登錄檔。請檢查網路連線與登錄檔設定。",
+  "22da1d00403ab2fd": "無法檢查此環境的 npm Registry。請檢查網路連線與 Registry 設定。",
   "2fc0f7a698c95c90": "Connect to a server to check releases.",
   "922269f8691aa3ba": "Could not tell whether this environment runs on this computer.",
   "35cade9cc8a01363": "Port forwarding needs the desktop app.",
@@ -11193,7 +11193,7 @@
     "on the server host, then rescan to choose accounts here."
   ],
   "e16fcb963aa57134": [
-    "選擇每個 ",
+    "選擇哪個",
     " ",
     {
       "t": "code",
