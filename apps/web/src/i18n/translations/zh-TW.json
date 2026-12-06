@@ -1731,13 +1731,13 @@
   "282c2a1c64ead62d": "檢出 {term, select, mr {Merge Request} cr {變更請求} other {Pull Request}}",
   "bc81dfd7ade60791": "分支：{branch}",
   "459e639b9a89964f": [
-    "Create new ref \"",
+    "建立新參照「",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "\""
+    "」"
   ],
   "656e5640ed1b3e70": "Add to another machine",
   "b77a2b4d9abda043": "工作區",
@@ -2074,12 +2074,13 @@
   "20385e00db2ba64d": "Replay 失敗",
   "07ec9dca9507f98f": "重播已錄製的回合",
   "5226427a0a03f324": [
-    "Replay in ",
+    "在 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 中重播"
   ],
   "de57709b5c104ab0": "需要專案與由開發伺服器啟動的 Replay (dev) Provider。",
   "b9906c1e0a3e49ee": "複製檔案路徑",
@@ -2252,22 +2253,23 @@
   "3c6d1caef66f3135": "遠端",
   "3309a41a16389eaa": "Protocol",
   "00b90fd91fba54d4": [
-    "Publishing repository to ",
+    "正在將儲存庫發佈至 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "..."
+    "…"
   ],
   "1f1233e893f475ff": "發佈失敗",
   "629b9179d2883b0c": [
-    "Open on ",
+    "在 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 上開啟"
   ],
   "029dbda77aea8039": "Publish result unavailable.",
   "768644e21dec2838": "Done",
@@ -2314,25 +2316,24 @@
   "0ba14e4e920cfa00": "Or download the desktop app",
   "0e79b7a6508a6286": "Then",
   "363b9991fa23d36b": [
-    "Skip the install if you already have ",
+    "若已安裝 ",
     {
       "t": "code",
       "i": 1,
       "c": "t3"
     },
-    ". If",
-    " ",
+    "，可略過此安裝步驟。安裝後若仍找不到 ",
     {
       "t": "code",
       "i": 2,
       "c": "t3"
     },
-    " is not found after installing, add the folder the installer names to your PATH."
+    "，請將安裝程式指定的資料夾加入 PATH。"
   ],
   "87b24d00c08f54bb": "無法開啟按鍵繫結檔案",
   "0ee16208cbfcdbf4": "開啟檔案時發生未知錯誤。",
   "9e20856550715c74": [
-    "Open ",
+    "開啟 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -2396,13 +2397,13 @@
   "37c9f907a26798a5": "Test",
   "3f400d1470c76ff8": "按下快速鍵",
   "3bf42e08dad6483f": [
-    "Delete action \"",
+    "要刪除動作「",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "\"?"
+    "」嗎？"
   ],
   "fc55702435f9adce": "This action cannot be undone.",
   "7f6d34983e89a91c": "Delete action",
@@ -2445,7 +2446,7 @@
   "b22530317530f650": "專案動作",
   "8b4c89c1e1343190": "選擇專案動作",
   "4d1b505668527740": [
-    "From ",
+    "來自 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -2453,7 +2454,7 @@
     }
   ],
   "572b504c2a4fb41c": [
-    "Run ",
+    "執行 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -2511,15 +2512,13 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ·",
-    " ",
+    " · ",
     {
       "i": 2,
       "k": "_gt_value_2",
       "v": "v"
     },
-    " to",
-    " ",
+    " 至 ",
     {
       "i": 3,
       "k": "_gt_value_3",
@@ -2698,7 +2697,7 @@
   "4d46e9446c062922": "Show requests",
   "2ce2d13c03c0b396": "Some requests are slow",
   "28493cea4aebe7c3": [
-    "Started ",
+    "開始於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -2711,8 +2710,7 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    " isn't installed on",
-    " ",
+    " 未安裝於 ",
     {
       "t": "span",
       "i": 2,
@@ -2722,7 +2720,7 @@
         "v": "v"
       }
     },
-    ", so requests here use your own GitHub login and its lower rate limit."
+    "，因此這裡的請求將使用你的 GitHub 登入與較低的速率限制。"
   ],
   "ece21b01a395e62c": [
     "Install on ",
@@ -2800,13 +2798,13 @@
   "feac8e54b30c5a03": "Terminal process running",
   "fc2c9a91f498ad6b": "{count, plural, one {{count} terminal process running. Open terminal} other {{count} terminal processes running. Open terminal}}",
   "06d3fe3e6b255d15": [
-    "+",
+    "另有 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " more"
+    " 項"
   ],
   "f1b18820c0ab93ac": [
     "+",
@@ -3257,7 +3255,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": "· name set by the app"
+      "c": "· 名稱由應用程式設定"
     }
   ],
   "47d3ba1a39016131": "Access goes to",
@@ -3270,7 +3268,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "on the computer that opened this page"]
+      "c": ["（開啟此頁面的電腦）"]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3282,7 +3280,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· whoever runs it gets this access"]
+      "c": [" · 任何執行者都將取得此存取權限"]
     }
   ],
   "c54cc9c75db9dc58": "Only approve a sign-in you just started.",
@@ -3325,8 +3323,7 @@
   "dbb27f4ee8ecfa8e": "正在配對後端",
   "8049e9ba2e8b4867": "配對權杖",
   "0528294df7656322": [
-    "Host:",
-    " ",
+    "主機：",
     {
       "t": "span",
       "i": 1,
@@ -3360,14 +3357,13 @@
   "8de42885ab740951": "Shorten comment",
   "1d8f22daf84483a8": "Save",
   "8cd59ff5c8cc17f9": [
-    "Comments can contain up to",
-    " ",
+    "留言最多可包含 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " characters."
+    " 個字元。"
   ],
   "c86597c99c507722": "Could not open the cited response",
   "2d52b83b33b6d842": "Click the citation to try again.",
@@ -3433,8 +3429,7 @@
   "98e9e63a4e9bdd45": "Use suggested prompt",
   "977ead973131917d": "Live transcription",
   "412187d16dc11adf": [
-    "Switch to",
-    " ",
+    "切換至 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -3472,8 +3467,7 @@
   "0b3fd76abaaea6ae": "Loading image",
   "9f951869aa5d4867": "此連線無法讀取主機檔案。請使用新連結重新配對以檢視。",
   "13d83e7c0e44494c": [
-    "Switch to",
-    " ",
+    "要切換至 ",
     {
       "t": "code",
       "i": 1,
@@ -3483,7 +3477,7 @@
         "v": "v"
       }
     },
-    "?"
+    " 嗎？"
   ],
   "2ce5b965862599cc": "您有尚未提交的變更。它們會隨切換帶往另一個分支，或在發生衝突時阻擋切換。",
   "c4280e2f9ff0e319": "切換分支",
@@ -3509,12 +3503,13 @@
   "359e36da660f2c59": "Approval from {title}",
   "8d9617edf6eee5b9": "無法提交核准決定。",
   "160ead9e70889628": [
-    "Approval needed from ",
+    "需要 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 核准"
   ],
   "1b1131295f62c44c": "Provider 程序已終止。請中斷或重新啟動子對話串以回應。",
   "4111d144e35b80bd": "Could not load the cited response",
@@ -3706,12 +3701,13 @@
   "074db680e148e829": "新增專案",
   "1bbfd30a652f7e0f": "或不使用專案直接開始",
   "b8e0e89c83a639fa": [
+    "按 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " to start"
+    " 開始"
   ],
   "99c183d2407cd36d": "新增專案以開始使用",
   "06b6bb85f2e34802": "我們要在 {project} 中打造什麼？",
@@ -3796,13 +3792,13 @@
   "10ca916def8211d4": "Enter code",
   "a446e3bda256c2b3": "Connect to interact",
   "d0bda35aeec66684": [
-    "Reading from ",
+    "正在從 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "…"
+    " 讀取…"
   ],
   "c3e8cd9bf44e2f43": "Showing what was read before.",
   "63fd02d55f0e4417": "將機器連結至此環境",
@@ -3882,13 +3878,12 @@
   "7e072f3b5535dc99": "離開全螢幕",
   "efd6c11387619a64": "{server} 應用程式",
   "cda76d56e346d417": [
-    "The ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " app was closed"
+    " 應用程式已關閉"
   ],
   "dff97202cbdaec5b": "Show app",
   "796b81c4875c4feb": [
@@ -3907,13 +3902,12 @@
     " 伺服器。請更新伺服器以使用此功能。"
   ],
   "705cf2b2ee4e0e42": [
-    "The ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " app left its page and was stopped"
+    " 應用程式已離開頁面並停止"
   ],
   "5ef18e4d39b398bf": [
     "無法載入 ",
@@ -3996,7 +3990,7 @@
     " tokens"
   ],
   "2f41c67ef702413b": [
-    "Context compacted ",
+    "上下文已壓縮 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -4106,8 +4100,7 @@
   "7b4d16e6e203579d": "儲存至工作區",
   "2e6574ee1fa81515": "將計畫儲存至工作區",
   "730433ae490bb9ae": [
-    "Enter a path relative to",
-    " ",
+    "請輸入相對於 ",
     {
       "t": "code",
       "i": 1,
@@ -4117,7 +4110,7 @@
         "v": "v"
       }
     },
-    "."
+    " 的路徑。"
   ],
   "dcd203d82cc65b22": [
     "請輸入相對於 ",
@@ -4250,7 +4243,7 @@
   "e9d48e7c2bae2f68": "Force stopping...",
   "b9a547b1936fb658": "Force stop",
   "7100c70090280026": [
-    "Waiting · ",
+    "等待中 · ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -4258,7 +4251,7 @@
     }
   ],
   "797b0ad147bdfe1f": [
-    "Running · ",
+    "執行中 · ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -4306,7 +4299,7 @@
   "8cc21bfb5302cd27": "Pause {title}",
   "336eece883d0643d": "Resume {title}",
   "4a98174d589dc462": [
-    "next ",
+    "下次：",
     {
       "t": "ScheduledRelativeLabel",
       "i": 1
@@ -4317,7 +4310,7 @@
   "d93c0db04f4c8e46": "編輯自動化流程",
   "3fe420ed9b5bdb75": "Run now",
   "0c433351a8606e50": [
-    "Could not load automations: ",
+    "無法載入自動化項目：",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -4481,7 +4474,7 @@
     " 失敗"
   ],
   "0bc72950072ee1aa": [
-    "on ",
+    "位於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -4524,13 +4517,13 @@
     " for your browser."
   ],
   "781fba367a220012": [
-    "Forwarded to localhost:",
+    "已轉發至此機器的 localhost:",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " on this machine. Click to stop."
+    "。點擊以停止。"
   ],
   "92347683e33e9f02": "Forward to this machine, for any app here",
   "3c7763243445b28d": "停止伺服器",
@@ -4575,7 +4568,7 @@
   "d201a2c11fc08817": "從此處編輯",
   "5b30ae788fdc4fd0": "Sending…",
   "b8e1cd0265566143": [
-    "Download ",
+    "下載 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -4721,7 +4714,7 @@
   "275a97b4af3c6482": "Copy command, for a terminal",
   "e7588632064e0364": "Copied",
   "996f7752fa033da6": [
-    "or run",
+    "或執行 ",
     {
       "t": "code",
       "i": 1,
@@ -5039,13 +5032,13 @@
   "b587aeb10f238d17": "下載模型",
   "c89e52c7e756475e": "Needs an admin to download",
   "0ce52f02e2622a13": [
-    "Recommended for ",
+    "建議用於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". Includes a 1.2 MB silence detector."
+    "。內含 1.2 MB 靜音偵測器。"
   ],
   "8f66127ac7b35a99": "Includes a 1.2 MB silence detector.",
   "98ed8f506364a87f": "Loading transcription models…",
@@ -5101,34 +5094,32 @@
   "ff2d5256c7b57d7f": "It's no longer on your T3 Connect account.",
   "fba00de8e861f8c1": "T3 Connect 設定",
   "83a0e763474f61be": [
-    "Remove ",
+    "要從此裝置移除 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " from this device?"
+    " 嗎？"
   ],
   "e4881cc289fa945c": "這會清除其配對紀錄、憑證與此處快取的對話串。",
   "c6e67d2a213f4e8d": [
-    "It stays on your T3 Connect account and keeps its host space. Deregister it in",
-    " ",
+    "此項目會保留於你的 T3 Connect 帳戶並佔用主機配額。請至 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " to free it."
+    " 取消註冊以釋放空間。"
   ],
   "221ad7ff2e9f5452": [
-    "This doesn't change your T3 Connect account. To deregister it there, use",
-    " ",
+    "這不會變更你的 T3 Connect 帳戶。若要在該處取消註冊，請前往 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "."
+    "。"
   ],
   "3bd17825c03a079e": "Remove from this device",
   "0c908cde609c9b94": "Link a paid T3 Chat account for more T3 Connect tunnels: up to {pro} with Pro, {premier} with Premier.",
@@ -5139,13 +5130,13 @@
   "33816562fde5450a": "Opening…",
   "059a4cf9769039b8": "Link T3 Chat",
   "7a61689a0b789db0": [
-    "Premier · up to ",
+    "Premier · 最多 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " tunnels"
+    " 條通道"
   ],
   "eadafc8408e122aa": [
     "Pro · up to ",
@@ -5174,22 +5165,20 @@
     {
       "t": "a",
       "i": 1,
-      "c": "Upgrade on T3 Chat"
+      "c": "在 T3 Chat 升級"
     },
-    " ",
-    "for more tunnels"
+    "以取得更多通道"
   ],
   "c62b030942233a2e": "Could not load T3 Chat link",
   "2b1386a3500f4e07": "此 T3 Connect 伺服器不支援連結 T3 Chat。",
   "ac298836b1483a1a": [
-    "Confirm on",
-    " ",
+    "請在 ",
     {
       "t": "a",
       "i": 1,
       "c": "t3.chat"
     },
-    ", then select Refresh."
+    " 確認後，選取「重新整理」。"
   ],
   "cf09d31e268af127": "Retry T3 Connect",
   "6fa695d3a822bb9e": "登入 T3 Connect",
@@ -5208,13 +5197,13 @@
   "1ff145de35f3d3d2": "Deregister",
   "f46ef5a6005bb954": "取消註冊伺服器",
   "5f7f976fec024153": [
-    "“",
+    "「",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "” will be removed from this account."
+    "」將從此帳戶移除。"
   ],
   "f5dfd8cd69fc27fd": "T3 Connect access will be revoked, any managed tunnel will be removed, and a host space will become available. Local connections on your devices are not changed.",
   "7364ee75aca1673d": "Upgrade on T3 Chat",
@@ -5289,14 +5278,13 @@
   "2eadb8e0944eeee6": "Keep T3 Code open while the relay client is installed.",
   "0932e0330e2f409d": "Managed relay client",
   "3683040758069062": [
-    "T3 Code will download and install version",
-    " ",
+    "T3 Code 將在本機下載並安裝版本 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " locally."
+    "。"
   ],
   "f042fc0f38af7e57": "Download and install",
   "ac6b00c217d156e2": "Link T3 Chat Pro for up to {pro} tunnels, or Premier for up to {premier}.",
@@ -5471,7 +5459,7 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    ": ",
+    "：",
     {
       "i": 2,
       "k": "_gt_value_2",
@@ -5631,13 +5619,13 @@
   "c83a38913b99b42b": "預覽僅限前 1 MB。請儲存檔案以閱讀完整內容。",
   "b6b07d6a9d9ac3d8": "此檔案沒有預覽",
   "8fd3002cbb2d0528": [
-    "Save it to open in an app that supports ",
+    "請儲存後以支援 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " files."
+    " 檔案的應用程式開啟。"
   ],
   "d3170aa2bb08efbd": "Save it to open in an app that supports this format.",
   "46f943a30e259620": "Audio unavailable. Open {name}",
@@ -5683,7 +5671,7 @@
   "88f626cdec11791d": "Browse {folder}",
   "26b8986d63cba0e4": "檔案路徑",
   "4fae76516685c0a0": [
-    "Back to ",
+    "返回 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -5733,7 +5721,7 @@
   "fa1583b41113bf2e": "正在檢查檔案存取權限...",
   "94e68b57b9d38925": "Read-only connection. Unsaved edits are kept until write access returns.",
   "944f4dc367eea775": [
-    "Attempted path",
+    "嘗試的路徑",
     {
       "t": "code",
       "i": 1,
@@ -5979,7 +5967,7 @@
   "02de63c7a0ebd94c": "Loading issue",
   "80bb66fe1c536e09": "在 {provider} 上開啟",
   "6899d17239a4b04e": [
-    "opened ",
+    "開啟於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -5987,7 +5975,7 @@
     }
   ],
   "aaa1e21cddb497b2": [
-    "closed ",
+    "關閉於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -6083,7 +6071,7 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    " Showing the issues that loaded."
+    " 目前顯示已載入的議題。"
   ],
   "952ef13679903db1": "Nothing matches that.",
   "50d0eefcbc70f840": "No issues under these filters.",
@@ -6172,21 +6160,20 @@
   "88f60e3d23ebcdd8": "正在檢查 T3 Connect…",
   "5492129175e04f8d": "Your T3 Connect account is out of tunnels.",
   "1505e983a4f9b08d": [
-    "Restart T3 Code on ",
+    "在 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "."
+    " 上重新啟動 T3 Code。"
   ],
   "82b53d699f86a160": "Which app?",
   "9df5ffc1581d2291": "Something else…",
   "075d29f5f2849178": "Apps that require their own client ID cannot connect.",
   "73e140507fcd3678": "Set up another way",
   "24192b7587ed724f": [
-    "Code to approve",
-    " ",
+    "核准代碼：",
     {
       "t": "span",
       "i": 1,
@@ -6297,8 +6284,7 @@
   "efc48b9736a534bc": "剛剛",
   "edf393ff951b533a": "歡迎使用 T3 Code",
   "3cc77f9daa7eeafd": [
-    "Setting up",
-    " ",
+    "正在設定 ",
     {
       "t": "span",
       "i": 1,
@@ -6308,34 +6294,32 @@
         "v": "v"
       }
     },
-    "."
+    "。"
   ],
   "216ab7514aea1d61": "不設定 Agent 直接開始",
   "501ce2d99da8bfd1": "設定一個 Agent 即可開始。",
   "71f3822326109c8e": [
-    "T3 Code collects anonymous usage data to improve the app. To opt out, see the",
-    " ",
+    "T3 Code 會收集匿名使用資料以改善應用程式。若要停用，請參閱",
     {
       "t": "a",
       "i": 1,
-      "c": "privacy policy"
+      "c": "隱私權政策"
     },
-    "."
+    "。"
   ],
   "b33f35083757b42c": [
-    "See the",
-    " ",
+    "請參閱",
     {
       "t": "a",
       "i": 1,
-      "c": "privacy policy"
+      "c": "隱私權政策"
     },
-    "."
+    "。"
   ],
   "f77d000c0710f066": "開啟",
   "4ed27bf946e504db": "設定",
   "7a26eaacff0607f7": [
-    "Checking ",
+    "正在檢查 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -6346,22 +6330,22 @@
   "41c978af6006ea19": "在 ACP Registry 中探索更多 Agent",
   "2e2db5059c528f47": "瀏覽",
   "479c0cfec556167f": [
-    "Looking for projects in your ",
+    "正在於你的 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " history…"
+    " 歷程記錄中尋找專案…"
   ],
   "45194b35dc6d858a": [
-    "From your ",
+    "來自你的 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " history"
+    " 歷程記錄"
   ],
   "0070a15f6b693068": "在手機上使用 T3 Code",
   "37c66042ce1906da": "使用手機掃描以取得應用程式。",
@@ -6372,8 +6356,7 @@
   "2eb756ce7da7d95d": "就緒",
   "fc05a3512bf05489": "檢查中…",
   "cade8b9f59f4b690": [
-    "Run",
-    " ",
+    "在此終端機執行 ",
     {
       "t": "code",
       "i": 1,
@@ -6383,41 +6366,38 @@
         "v": "v"
       }
     },
-    " ",
-    "in this terminal."
+    "。"
   ],
   "9d9b9624c7bd95df": "其他資料夾",
   "1eb8f3d4695033fb": [
-    "Added to ",
+    "已加入 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". Open a new terminal to use",
-    " ",
+    "。請開啟新終端機以使用 ",
     {
       "t": "code",
       "i": 2,
       "c": "t3"
     },
-    "."
+    "。"
   ],
   "ad72bb102aa39c31": [
-    "Use ",
+    "在任何終端機使用 ",
     {
       "t": "code",
       "i": 1,
       "c": "t3"
     },
-    " from any terminal. Adds one line to",
-    " ",
+    "。會在 ",
     {
       "i": 2,
       "k": "_gt_value_2",
       "v": "v"
     },
-    "."
+    " 新增一行設定。"
   ],
   "f5d986fad54b4670": "加入 PATH",
   "7f5a37821edc1814": "Allowed",
@@ -6493,6 +6473,13 @@
   "189cb97125af21c1": "Hide details",
   "8321ff20c739dafb": "無法在此顯示此檔案",
   "a43f940915211a99": [
+    "已改為下載來自 ",
+    {
+      "i": 3,
+      "k": "_gt_value_3",
+      "v": "v"
+    },
+    " 的 ",
     {
       "t": "span",
       "i": 1,
@@ -6502,14 +6489,7 @@
         "v": "v"
       }
     },
-    " ",
-    "from ",
-    {
-      "i": 3,
-      "k": "_gt_value_3",
-      "v": "v"
-    },
-    " was downloaded instead."
+    "。"
   ],
   "ac2b8c939e6cb51b": "Open in browser",
   "193d5c0bdab38589": "Download",
@@ -6524,13 +6504,13 @@
         "v": "v"
       }
     },
-    ": ",
+    "：",
     {
       "i": 3,
       "k": "_gt_value_3",
       "v": "v"
     },
-    "."
+    "。"
   ],
   "f9048e2ce643daba": "Try:",
   "8b47fb7d2c864432": "Checking your connection",
@@ -6771,7 +6751,7 @@
   "cf44cf4e3479ea7a": "All commits",
   "d27b1db7f856ec3a": "此主機不會保留您已讀檔案的共用紀錄，因此這些勾選標記會由此環境儲存。它們會同步至連線到此環境的所有應用程式，但主機本身的網頁介面不會顯示。",
   "b990fa781293a64e": [
-    "The boxes below are whatever was last read, and empty if nothing has been read yet. ",
+    "下方欄位顯示最後一次讀取的內容；若尚未讀取則為空白。",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -6787,12 +6767,13 @@
   "cc988b75573bfe24": "Stacked",
   "1ca9279177fc7377": "Split",
   "12c2545d5314b0d6": [
-    "Line ",
+    "第 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 行"
   ],
   "ac96b4503cd0333e": "Show full comment",
   "5cbb340581a8d515": "Could not post the comment",
@@ -6943,8 +6924,7 @@
   "34807125be4b2878": "這可能是議題而非 {term, select, mr {Merge Request} cr {變更請求} other {Pull Request}}，或是此帳號無權檢視。",
   "6d2ebc126fb570a9": "Retry stack lookup",
   "5b068246238194d3": [
-    "updated",
-    " ",
+    "更新於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -7002,7 +6982,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": "commented"
+      "c": "已留言"
     }
   ],
   "05cf59d40e17ba63": "Review requested",
@@ -7065,13 +7045,13 @@
   "971ae070928e8ab1": "Smallest shown",
   "06d8c3317102cfcb": "Pull Request 影片",
   "36690ee5d989e07e": [
-    "Open attachment on",
-    " ",
+    "在 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 上開啟附件"
   ],
   "a42a2e72023007f3": "Markdown editor mode",
   "52c1065afd9755da": "Write",
@@ -7315,13 +7295,13 @@
   "5d74e0f8203d214e": "Resolved or dismissed",
   "98707f319f98bb28": "No comments yet.",
   "42ffbc3e443b5b29": [
-    "Show only ",
+    "僅顯示 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " recent conversations"
+    " 則近期對話"
   ],
   "1362562f4efdf26d": "Could not load pull requests",
   "94154d8491776868": "無法取消連結此 {term, select, mr {Merge Request} cr {變更請求} other {Pull Request}}",
@@ -7365,7 +7345,7 @@
     {
       "t": "span",
       "i": 2,
-      "c": "reviewed"
+      "c": "已審查"
     }
   ],
   "04ea50285b00dcdd": "Overview",
@@ -7464,7 +7444,7 @@
   "8069bbfda001437c": "No compatible agents found",
   "5c143e386f171670": "Try a broader search.",
   "9852e524f053c372": [
-    "About ",
+    "關於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -7614,13 +7594,13 @@
   "0c026221dcd2820b": "Add an HTTP quota source",
   "e3548407052e9e12": "Add a CLIProxyAPI hub",
   "d185c750156b2121": [
-    "Read quotas from an endpoint on ",
+    "從 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "."
+    " 上的端點讀取配額。"
   ],
   "432e85a50e2e7964": [
     "顯示中樞所彙整的每個帳號配額，並列於以下伺服器的 Provider 旁：",
@@ -7697,13 +7677,13 @@
   "4e690f420bcbdb5d": "Checking connected environments.",
   "89d08a5be3347890": "Archived threads will appear here.",
   "5d3ed45f43611ff4": [
-    "Archived ",
+    "封存於 ",
     {
       "i": 1,
       "k": "_gt_time_1",
       "v": "rt"
     },
-    " · Created ",
+    " · 建立於 ",
     {
       "i": 2,
       "k": "_gt_time_2",
@@ -7874,13 +7854,13 @@
   ],
   "33e46d95a6e43975": "我已結束該程式",
   "4244ad5e8e097a55": [
-    "Let T3 Code read ",
+    "允許 T3 Code 讀取 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "’s cookies"
+    " 的 Cookie"
   ],
   "8f8f31363cbae72f": [
     "若要從 ",
@@ -7892,27 +7872,28 @@
     " 匯入 Cookie，T3 Code 需要完全磁碟取用權。請在系統設定中開啟，再返回此處完成匯入。匯入完成後即可再次撤銷。"
   ],
   "6418483c2e2b1e27": [
-    "Import from ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    }
-  ],
-  "23523f286a272f4d": [
-    "Choose which cookies to import for ",
+    "從 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "."
+    " 匯入"
+  ],
+  "23523f286a272f4d": [
+    "選擇要為 ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " 匯入的 Cookie。"
   ],
   "2860d54cde04d33f": "Importing cookies",
   "81149d282e60295a": "This may take a moment.",
   "f207560eef7a6e83": "匯入中…",
   "d0147a73f61ae8b5": [
-    "Checking ",
+    "正在檢查 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -7920,12 +7901,13 @@
     }
   ],
   "c6f6eec2b07cd625": [
-    "Couldn’t import from ",
+    "無法從 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 匯入"
   ],
   "a2fc467e1a6e2e29": "無法準備變更。請檢視「進階」以取得協助。",
   "9c09c0fc3f65c734": "快速鍵已儲存",
@@ -7959,13 +7941,13 @@
   "b472a7b2482b54bf": "設定檔",
   "09015c1f17899798": "T3 Code 也會讀取此檔案所引入的所有檔案。",
   "3790c926a39864b6": [
-    "Linked to ",
+    "已連結至 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". The link will be kept."
+    "，此連結將保留。"
   ],
   "d13378ea75992f68": "選擇其他檔案…",
   "e1fcc4b74faaae02": "移除快速鍵…",
@@ -7992,14 +7974,14 @@
   "8eadb8b01f860f30": "T3 Code 中符合資格的用量會使用您的 ChatGPT 方案。請在 ChatGPT 中管理您的共用用量與額度設定。",
   "a07fd9e52e88a7b1": [
     {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " on ",
-    {
       "i": 2,
       "k": "_gt_value_2",
+      "v": "v"
+    },
+    " 上的 ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
       "v": "v"
     }
   ],
@@ -8045,13 +8027,13 @@
     "。在您選擇其他模型前，語音輸入將維持關閉。"
   ],
   "3e91d66852dfc3fe": [
-    "Connect to ",
+    "請以具備語音輸入權限的方式連線至 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " with dictation access to continue."
+    " 以繼續。"
   ],
   "1d33877ef8ea3559": "Retry loading API key",
   "be805c1729dc0726": [
@@ -8066,22 +8048,22 @@
   "d7acad5dde4c1d1b": "Checking for an API key…",
   "8257030da7a4ad4e": "模型",
   "418d9b293a8983a9": [
-    "Ask an administrator on ",
+    "請聯繫 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " to add an API key."
+    " 的管理員新增 API 金鑰。"
   ],
   "914772dfae40881e": [
-    "Uses the API key saved on ",
+    "使用儲存在 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". This choice applies only to this device."
+    " 上的 API 金鑰。此選擇僅套用於本裝置。"
   ],
   "04d1b655740efd75": "This choice applies only to this device. Choose Off to stop sharing.",
   "7c34683f9c12650d": "Remove key…",
@@ -8148,13 +8130,12 @@
   "9b9a4bd376c1d107": "Not used",
   "4f0fe982520b333d": "Complete sign-in in your browser.",
   "2c2643bd8741ad26": [
-    "Signed in as",
-    " ",
+    "已登入為 ",
     {
       "t": "RedactedSensitiveText",
       "i": 1
     },
-    "."
+    "。"
   ],
   "a697d09d9d25dd04": "就緒",
   "71adc93e24141120": "Checking...",
@@ -8172,8 +8153,7 @@
   "2a2675972bd6818a": "Revoke {name}?",
   "305e4fd592eb570a": "Could not revoke the device",
   "c9ae6751db0ea9cb": [
-    "Waiting for approval ·",
-    " ",
+    "等待核准 · ",
     {
       "t": "span",
       "i": 1,
@@ -8190,12 +8170,11 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". Approve only if the device in front of you shows this code."
+    "。僅當你面前的裝置顯示此代碼時才予核准。"
   ],
   "7c5eb60743d53f71": "Deny",
   "0ecf3435b0434d1b": [
-    "Trusted since",
-    " ",
+    "信任起始時間：",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -8211,12 +8190,13 @@
   "e8308fe8ef23999d": "retrying in {seconds}s",
   "8c8c2b1fdea8815e": "Could not copy diagnostics",
   "d3b1ed5b53b653ad": [
-    "attempt ",
+    "第 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 次嘗試"
   ],
   "30da3cd3e5597bc9": "What to try",
   "988aa861f1b7241d": "More info",
@@ -8407,19 +8387,19 @@
   "974953ec2f4fd3e4": "Reclaim",
   "32441d85d8403ba4": "Copy command",
   "8ed537ee14e5afe9": [
-    "Reclaim ",
-    {
-      "i": 1,
-      "k": "_gt_value_1",
-      "v": "v"
-    },
-    " on ",
+    "要收回 ",
     {
       "i": 2,
       "k": "_gt_value_2",
       "v": "v"
     },
-    "?"
+    " 上的 ",
+    {
+      "i": 1,
+      "k": "_gt_value_1",
+      "v": "v"
+    },
+    " 嗎？"
   ],
   "f264722f7ad117ad": [
     "T3 Code on ",
@@ -8589,8 +8569,7 @@
   "1889dba20d4bd661": "檢查中",
   "c40a1eb48fd35be8": "Checked unavailable",
   "5db22d69327dcf35": [
-    "Checked",
-    " ",
+    "已於 ",
     {
       "t": "span",
       "i": 1,
@@ -8600,8 +8579,7 @@
         "v": "v"
       }
     },
-    " ",
-    "ago"
+    " 前檢查"
   ],
   "42765186ac32bfb7": "Open logs folder",
   "45fadeb3f2729fc2": "Time",
@@ -8659,8 +8637,8 @@
   "692153ec34a9a7bd": "Find a machine on the map",
   "288ab5c45a9539a3": "Find a machine",
   "c263859f8bcc7b1c": "No machine by that name",
-  "ebe6ecf547a0636b": "{count, plural, one {# match} other {# matches}}",
-  "2bb44d78cb85c097": "{count, plural, one {# selected} other {# selected}}",
+  "ebe6ecf547a0636b": "{count, plural, other {{count} 個符合項目}}",
+  "2bb44d78cb85c097": "{count, plural, other {已選取 {count} 項}}",
   "bcf01a26153f6425": "Clear",
   "d9665bd69e7fd4f4": "Link several…",
   "8d5882faf1e5fb96": "From {source}",
@@ -8696,36 +8674,36 @@
   "6f8f71c20ba546af": "{reachable} of {count} reachable, from {sources} environments",
   "0d731c951986fac8": "{group}: {count} environments with no links, {range}",
   "5feb96736385be01": "{range}, {count} machines linked from {sources}. {summary}",
-  "706ac721bf99036c": "{machines, plural, one {# machine} other {# machines}}",
-  "98cbcffdfe8b60ea": "{reachable, plural, =0 {None reachable} other {# reachable}}",
+  "706ac721bf99036c": "{machines, plural, other {{machines} 台機器}}",
+  "98cbcffdfe8b60ea": "{reachable, plural, =0 {皆無法連線} other {{reachable} 台可連線}}",
   "35b783cfc817cb6f": "Collapse these machines",
   "14dcd5c89fd0f67f": "Show the first {shown} machines on the map",
   "b8f2d917d3a592df": "Show each machine on the map",
   "ddc2106217bbde2d": "and {count} more",
   "b0d81579d80fb94a": "known only through a link",
   "2d3dc930fd1cdd55": "from {source}: {summary}",
-  "911bc3bcde1aba3b": "{count, plural, one {# link in} other {# links in}}",
+  "911bc3bcde1aba3b": "{count, plural, other {{count} 個連入}}",
   "930f9e01fc4591b4": "Off",
   "0fecb34fd1ae531f": "{label}, on your T3 Connect account, not added to this app. {status}",
   "4a84ad9b7f8e4909": "Loading links…",
   "9c88c8e716354091": "Links could not be loaded",
   "f9733c7b64c6f5d9": "Linked environments is off",
   "ba30444f6d79cbdd": "Links not readable from here",
-  "6a34b35812bb4ad0": "{count, plural, =0 {No links out} one {# link out} other {# links out}}",
+  "6a34b35812bb4ad0": "{count, plural, =0 {無連出} other {{count} 個連出}}",
   "5d252c8bbc3b24d0": "{status}. Links unknown",
   "ec2c609c028d63b4": "Link {label} to another machine",
   "0a72d33781010657": "Cannot link to this",
-  "e93eaf3bfa0ff76b": "{count, plural, one {Link to # machine} other {Link to # machines}}",
+  "e93eaf3bfa0ff76b": "{count, plural, other {連結至 {count} 台機器}}",
   "96bd315e3441c52a": "Renew link to {target}",
   "9f752f912897416a": "Link to {target}",
   "b40f4891ccc7af6d": "使用配對碼續約至 {target} 的連結",
   "d51a7a2bb6b8c406": "使用配對碼連結至 {target}",
   "f4ca5e62fb54a3a7": "Drop on a machine to link",
   "11e67016507a6daa": "Two links, one each way.",
-  "352169e91766aeb4": "{count, plural, one {# needs attention} other {# need attention}}",
-  "d53ada50331e6041": "{machines, plural, one {# machine} other {# machines}}, {links, plural, =0 {no links} one {# link} other {# links}}",
+  "352169e91766aeb4": "{count, plural, other {有 {count} 項需要注意}}",
+  "d53ada50331e6041": "{machines, plural, other {{machines} 台機器}}，{links, plural, =0 {無連結} other {{links} 個連結}}",
   "3e8441af6148878f": "Expires {date}",
-  "4daaa2288b63a801": "{count, plural, one {# link in} other {# links in}}",
+  "4daaa2288b63a801": "{count, plural, other {{count} 個連入}}",
   "baf297d0add1d61b": "{count, plural, other {{count} 個環境}}",
   "ddb9150bfa8ce6f0": "No links",
   "a780bc462b60c3c0": "Collapse",
@@ -8736,7 +8714,7 @@
   "eefe994332120d82": "Link",
   "c20e4b94dddc33e7": "{connected} of {total} connected",
   "c7a9759d8578279f": "此處的每一行皆為已儲存的環境路由。",
-  "398cee23ca4dabec": "{count, plural, =0 {No known machine links here} one {Linked from # machine} other {Linked from # machines}}",
+  "398cee23ca4dabec": "{count, plural, =0 {目前無已知機器連結至此} other {來自 {count} 台機器的連結}}",
   "79e98f4a48d3df43": "Add {label} to this app to connect to it.",
   "da2990354cbe0fab": "Known only through a link",
   "dfaeed73f86107ea": "Not connected, so its links are not shown.",
@@ -8744,7 +8722,7 @@
   "eb3226bab4946cfa": "This app may not read the links {label} holds.",
   "59bb2a50641eb2a9": "無法載入 {label} 所持有的連結：{error}",
   "58cb9c075da185fb": "Loading linked environments…",
-  "126e2b7a117f01d5": "{count, plural, =0 {Links to no one} one {Links to # machine} other {Links to # machines}}",
+  "126e2b7a117f01d5": "{count, plural, =0 {未連結至任何機器} other {已連結至 {count} 台機器}}",
   "285d95a8e5ad0ec5": "links to",
   "ee2a5f5571bca358": "Link back…",
   "57f38a04b1e5c033": "Forgetting…",
@@ -8837,8 +8815,7 @@
   "2fdc83ad8b55eb11": "Responsive",
   "cf05007f2ba8ad42": "Rotate",
   "862a3e2e99dfadb6": [
-    "Open simulators and emulators in the Device panel. Hub:",
-    " ",
+    "在裝置面板開啟模擬器。中樞：",
     {
       "t": "DeviceToolVersions",
       "i": 1
@@ -8862,24 +8839,24 @@
   "c7bc4b65e857c63e": "Clear cookies and cache",
   "78dd698804a59bd5": "Remove profile and data",
   "2d434a1071ccac9f": [
-    "Remove “",
+    "要移除「",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "”?"
+    "」嗎？"
   ],
   "a3de7be51efc0bf0": "其 Cookie 與登入狀態將被刪除。已在此設定檔中開啟的桌面分頁會保持開啟直到您關閉；伺服器瀏覽器分頁則會立即關閉。",
   "9685712e18e4d104": "請連線至環境以移除此設定檔及其資料。",
   "a3cc262be03ff420": [
-    "Clear “",
+    "要清除「",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "”’s cookies and cache?"
+    "」的 Cookie 與快取嗎？"
   ],
   "e913ae62f3907911": "您已登出該設定檔中的所有網站。在此設定檔中開啟的伺服器瀏覽器分頁將立即關閉。",
   "7a4464dfc6c856e5": "Clear data",
@@ -9076,22 +9053,19 @@
     " 中將它們連結。關閉時不會透過連結啟動新任務；進行中的任務會正常完成。"
   ],
   "ce6a3933a976ac7e": [
-    "Let the Device panel lease simulators and emulators from your own",
-    " ",
+    "讓裝置面板從你的 ",
     {
       "t": "a",
       "i": 1,
       "c": "Simlock"
     },
-    " ",
-    "pool, added in",
-    " ",
+    " 資源池租用模擬器，並於",
     {
       "t": "Link",
       "i": 2,
-      "c": "Devices"
+      "c": "裝置"
     },
-    ". An alpha that may change or break. T3 Code never installs Simlock."
+    "中新增。此為 Alpha 功能，可能變動或中斷。T3 Code 不會安裝 Simlock。"
   ],
   "3836976622328d61": "What agents here may do there",
   "b20c269e7ad96f42": "Agent 在該環境獲得的權限絕不會高於其在此處的模式。低於完全存取時，僅能變更由此連結啟動的對話串，無法變更該機器自身的對話串、專案或設定。",
@@ -9132,13 +9106,13 @@
   "78ccf685018ef797": "Linked",
   "956b5c20a1fba7c1": "Could not link back: {reason}",
   "641c3b24cbc7d86b": "{count, plural, other {{count} 台機器需要配對碼，因此未列於此。}}",
-  "87433cf138dc3e2c": "{linked, plural, one {Linked # machine.} other {Linked # machines.}}",
+  "87433cf138dc3e2c": "{linked, plural, other {已連結 {linked} 台機器。}}",
   "d044bb95248da10c": "已連結 {linked}/{total}。失敗的項目仍維持選取狀態，您可以再試一次。",
-  "079237b461191c9a": "{count, plural, one {# machine could not link back.} other {# machines could not link back.}}",
+  "079237b461191c9a": "{count, plural, other {有 {count} 台機器無法反向連結。}}",
   "86d17c42dae16356": "Also link each machine back to {source}",
   "23fd4db8faa1a001": "Agents there can then work on {source} too.",
-  "35d59319f62bd505": "{count, plural, one {# machine stays one-way.} other {# machines stay one-way.}}",
-  "d2fbaffe08b6cf60": "{count, plural, one {Link # machine} other {Link # machines}}",
+  "35d59319f62bd505": "{count, plural, other {有 {count} 台機器維持單向連結。}}",
+  "d2fbaffe08b6cf60": "{count, plural, other {連結 {count} 台機器}}",
   "8e3378b526d615f4": "Link several…",
   "b550d04490078bda": "Agents here can then launch, message and wait on threads on each machine you pick. Each appears under Authorized clients in that machine's Sharing & access, where it can be revoked.",
   "e1c2c3bd84d7bcd7": "This app is not connected to any of the machines you picked.",
@@ -9195,18 +9169,17 @@
   "c21858dee1b62639": "{store} link",
   "cdcdc54a444a3636": "Scan with your phone camera.",
   "73da41e93823fd71": [
-    "We do not recommend managing multiple ",
+    "我們不建議在 T3 Code 中管理多個 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " accounts in T3 Code.",
-    " ",
+    " 帳戶。",
     {
       "t": "a",
       "i": 2,
-      "c": "More info"
+      "c": "了解更多"
     }
   ],
   "78196d04f05923d0": "當對話串完成、失敗、需要輸入或需要核准時顯示系統通知。T3 Code 開啟期間適用於此裝置。",
@@ -9231,7 +9204,7 @@
   "9268a10862868fe5": "Replay panel animation preview",
   "1c16849175c9fdd3": "Send {signal}",
   "3e2c2cacab23110c": [
-    "Send ",
+    "傳送 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -9450,8 +9423,7 @@
   "58239cd7288bdc37": "Provider 登入終端機已無法使用。",
   "99fff7aa0034e316": "無法將輸入傳送至 Provider 登入終端機。",
   "3dc5298b137a9434": [
-    "Signed in as",
-    " ",
+    "已登入為 ",
     {
       "t": "RedactedSensitiveText",
       "i": 1
@@ -9526,8 +9498,7 @@
   "68a76cecbc1e0b6d": "Add variable",
   "e141c49816ed7a1f": "已為此專案覆寫",
   "ab4e8ccc69c28a8c": [
-    "Authenticated as",
-    " ",
+    "已驗證為 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -9537,8 +9508,7 @@
   "04f54f84318fea01": "或使用以下方式手動更新",
   "8e728d2eab98cf3d": "Continue authentication",
   "7138ee745e248c17": [
-    "This instance uses",
-    " ",
+    "此執行個體使用 ",
     {
       "t": "code",
       "i": 1,
@@ -9548,7 +9518,7 @@
         "v": "v"
       }
     },
-    ", which is not available in this build. Its configuration is preserved."
+    "，但此組建不支援該項目。其設定已保留。"
   ],
   "b534d4cd528ede39": "模型偏好設定與自訂模型會儲存在所選環境中，並於所有已連線裝置間共用。",
   "caaef21e8722857d": "Fast mode",
@@ -9825,8 +9795,7 @@
   "8edb32612e96f4f7": "Instrumented application I/O",
   "f1e633aa8e6549b3": "Waiting for sample",
   "ac524d626057ee8b": [
-    "Updated",
-    " ",
+    "已於 ",
     {
       "t": "span",
       "i": 1,
@@ -9836,8 +9805,7 @@
         "v": "v"
       }
     },
-    " ",
-    "ago"
+    " 前更新"
   ],
   "f717a7cb4715dd3d": [
     "Updated",
@@ -10106,7 +10074,7 @@
   "58d9625d53534eab": "No environments available",
   "5a8eb023f363e0d8": "請連線至環境以管理排程任務。",
   "8273d53bd6a6f665": [
-    "Next run ",
+    "下次執行：",
     {
       "t": "ScheduledRelativeLabel",
       "i": 1
@@ -10114,7 +10082,7 @@
   ],
   "f2a687289f3b3c81": "Deliveries",
   "b07d394fdeed8b92": [
-    "Deliveries · ",
+    "傳遞記錄 · ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -10207,32 +10175,32 @@
   "13d4f258e93f1dc1": "請連線至環境以管理其 Provider 變數所讀取的密鑰 Provider。",
   "88466f5a03be2419": "環境層級設定。請選擇一個環境以進行變更。",
   "a3538ba5ca802bd7": [
-    "Remove ",
+    "要移除 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "?"
+    " 嗎？"
   ],
   "0d5b3b39f92c04e4": "移除 Provider",
   "c52bdbe39649742c": [
-    "Nothing reads from ",
+    "目前無項目從 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". The secrets themselves are untouched."
+    " 讀取。密鑰本身不受影響。"
   ],
   "59c40978bc7c05ad": [
-    "These read from ",
+    "以下項目皆從 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " and will be unset. The secrets themselves are untouched."
+    " 讀取，將會取消設定。密鑰本身不受影響。"
   ],
   "910a79263d640e22": "Allowed",
   "43e5c059e5308eee": "Not granted",
@@ -11072,7 +11040,7 @@
     {
       "t": "span",
       "i": 1,
-      "c": "(Default)"
+      "c": "（預設）"
     }
   ],
   "53a960b81e52d6d6": "仍無法檢查存取權限。請檢視「進階」以取得協助。",
@@ -11163,13 +11131,13 @@
   "2c9cab685debcf95": "Unit",
   "61c679fe5bf0e3ee": "Add option",
   "2dcb34eb2856dca0": [
-    "Up to ",
+    "最多 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " options"
+    " 個選項"
   ],
   "5a15598cf35f21d5": "Hidden account",
   "9a45e39fc525861b": "Hide {label} accounts",
@@ -11215,37 +11183,36 @@
   ],
   "9e8b725de0072098": "Signed in as",
   "25d2d58cd2a8f103": [
-    "Active ",
+    "使用中的 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " account (",
+    " 帳戶（",
     {
       "t": "RedactedLogin",
       "i": 2
     },
-    ")"
+    "）"
   ],
   "5047a415b9380805": [
-    "Active ",
+    "使用中的 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " account"
+    " 帳戶"
   ],
   "5274057e57269312": [
-    "The chosen login is no longer signed in, so the active ",
+    "所選登入已登出，因此改用目前使用中的 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "login is used."
+    " 登入。"
   ],
   "6e72b298ef439944": "Use active login",
   "720ad3bcd44f1740": [
@@ -11258,7 +11225,7 @@
       "t": "span",
       "i": 2,
       "c": [
-        "can't be used: ",
+        "無法使用：",
         {
           "i": 3,
           "k": "_gt_value_3",
@@ -11306,7 +11273,7 @@
   "154b0a0947b7f831": "A far higher GitHub API rate limit than a personal token or gh login.",
   "e860c536bb9cad2d": "Sign in with GitHub",
   "c97e21dd6897fa79": [
-    "Signed in as",
+    "已登入為 ",
     {
       "t": "RedactedSensitiveText",
       "i": 1
@@ -11314,12 +11281,13 @@
   ],
   "a9d6996c73500a5c": "Copy code & open GitHub",
   "4b4a237faa5c3ded": [
-    "Waiting for approval · code expires at ",
+    "等待核准 · 代碼將於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 到期"
   ],
   "795283fe03fcfac4": "Reaches repositories in accounts and organizations that installed the app.",
   "834dced9a4651f60": "Install on an organization",
@@ -11335,13 +11303,13 @@
   "52f500fa58827159": "重新掃描伺服器環境",
   "3bd42b40bd62ca11": "Source control providers",
   "d6738114d4de6d92": [
-    "Support for ",
+    "即將支援 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " is coming soon."
+    "。"
   ],
   "babdf7cafe2344e4": [
     "此伺服器無法使用：",
@@ -11353,7 +11321,7 @@
   ],
   "3d084099adaeed61": "Authenticated",
   "3dbd16ab0f7ba2b3": [
-    "Available. ",
+    "可用。",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -11361,13 +11329,13 @@
     }
   ],
   "1bbe294e31d1e6e8": [
-    "Every ",
+    "所有 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " host is turned off."
+    " 主機皆已關閉。"
   ],
   "856bf9625cba9748": [
     {
@@ -11390,13 +11358,13 @@
     "工具登入或設定憑證，以啟用變更請求功能。"
   ],
   "25f92ebf1aefb563": [
-    "Could not verify ",
+    "無法驗證 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ". ",
+    "。",
     {
       "i": 2,
       "k": "_gt_value_2",
@@ -11415,8 +11383,7 @@
   "4f7ff2645d23d463": "未儲存權杖；伺服器會使用 {envVar} 或 {cliName} 登入狀態。",
   "8ea7a295f2739627": "Saved for {hosts}.",
   "36c33a32cfe8dc68": [
-    "A token saved here is used before",
-    " ",
+    "儲存在此的權杖優先於 ",
     {
       "t": "code",
       "i": 1,
@@ -11426,9 +11393,7 @@
         "v": "v"
       }
     },
-    " ",
-    "and the",
-    " ",
+    " 與 ",
     {
       "t": "code",
       "i": 3,
@@ -11438,27 +11403,25 @@
         "v": "v"
       }
     },
-    " ",
-    "login, so ",
+    " 登入，因此 ",
     {
       "i": 5,
       "k": "_gt_value_5",
       "v": "v"
     },
-    " works without the",
-    " ",
+    " 無須透過 ",
     {
       "i": 6,
       "k": "_gt_value_6",
       "v": "v"
     },
-    ". Give it ",
+    " 即可運作。請為其授予 ",
     {
       "i": 7,
       "k": "_gt_value_7",
       "v": "v"
     },
-    "."
+    "。"
   ],
   "c3b322e041dd88da": "Create a token",
   "ded875ce84c22d60": "Token",
@@ -11526,13 +11489,12 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    ": not benchmarked"
+    "：尚未進行效能測試"
   ],
   "a9d4380a5bd24f74": "速度：請更新伺服器以執行此效能測試",
   "3467e5e88e955c00": "Speed: not benchmarked",
   "66155c4050c90867": [
-    "Speed:",
-    " ",
+    "速度：",
     {
       "t": "strong",
       "i": 1,
@@ -11542,11 +11504,10 @@
           "k": "_gt_value_2",
           "v": "v"
         },
-        " s"
+        " 秒"
       ]
     },
-    " ",
-    "/ 30 s"
+    " / 30 秒"
   ],
   "b421ab1c80f1ea92": "Any local files",
   "189c753a02fed5f2": "Uncommitted changes",
@@ -11608,7 +11569,7 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    ": Nothing needed cleanup."
+    "：無需清理項目。"
   ],
   "9e2be427e443b069": "Inherit",
   "d292627e33bc2cc2": "Custom",
@@ -11633,14 +11594,13 @@
   "6d0831556a517821": "將追蹤、指標與日誌傳送至 OTLP HTTP 接收端。重新啟動伺服器即可套用。環境變數會覆寫這些設定。",
   "f7c3ae7a79ede728": "Test",
   "b93d2ec53e944576": [
-    "Running: ",
+    "執行中：",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " from",
-    " ",
+    "（來自 ",
     {
       "t": "code",
       "i": 2,
@@ -11649,11 +11609,11 @@
         "k": "_gt_value_3",
         "v": "v"
       }
-    }
+    },
+    "）"
   ],
   "ae9958ee0d8ed8e8": [
-    "Running: Disabled from",
-    " ",
+    "執行狀態：已從 ",
     {
       "t": "code",
       "i": 1,
@@ -11662,7 +11622,8 @@
         "k": "_gt_value_2",
         "v": "v"
       }
-    }
+    },
+    " 停用"
   ],
   "97585565390197f6": "Discard",
   "c0fce4a3555c5c17": "Connect",
@@ -11691,14 +11652,13 @@
   "6ea933f0a2f54eea": "Add generator",
   "c38a2b82dbc18e94": "Show models",
   "64ef6f9ef3517980": [
-    "Remove",
-    " ",
+    "要移除 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "?"
+    " 嗎？"
   ],
   "25cda5585875c18a": [
     "這會刪除儲存於 ",
@@ -11718,7 +11678,7 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    " answered. It works."
+    " 已回應，運作正常。"
   ],
   "74718b8533319acb": "跟隨文字生成模型",
   "b2ae5ae37b088f1b": "No models match.",
@@ -11749,18 +11709,19 @@
   "3e68afca37fbe234": "Tab indents. Shift+Tab unindents. Press Escape, then Tab to leave.",
   "d598fbc869d6c293": "Tab moves to the next control.",
   "3a4e3ff836d14019": [
-    "Ln ",
+    "第 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ", Col ",
+    " 行，第 ",
     {
       "i": 2,
       "k": "_gt_value_2",
       "v": "v"
-    }
+    },
+    " 欄"
   ],
   "5f5669d347691db4": "Clear CSS",
   "ceaab5ad13352a6f": "無法儲存您的主題",
@@ -11935,18 +11896,18 @@
   "662288b90e19635f": "將對話串詳細資訊重設為預設值",
   "871d059d88548434": "對話串詳細資訊：已開啟 {enabled} / {total} 項",
   "cec1fbb8b4c9180d": [
+    "已開啟 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " of ",
+    " / ",
     {
       "i": 2,
       "k": "_gt_value_2",
       "v": "v"
-    },
-    " on"
+    }
   ],
   "42d843f45e1de53b": "會附加至生成新對話串標題與重新生成標題時的提示詞。",
   "169d0ed4364b4644": "將對話串標題指示重設為預設值",
@@ -11992,7 +11953,7 @@
   "6e697e075e4a6719": "If T3 Code does not reopen after it restarts, open it again.",
   "13ac42dfcb138399": "Switch to {label}",
   "8260b80501b07b13": [
-    "Switch to ",
+    "切換至 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -12156,12 +12117,13 @@
   "1119a2b45988a069": "On this Mac",
   "23196cabaa71f1da": "在環境上",
   "3ba49a214600d0ac": [
-    "Cloud via ",
+    "透過 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
-    }
+    },
+    " 使用雲端"
   ],
   "625f25278bc683ba": "已選環境（無法使用）",
   "e69e34d4f44d4136": "Built-in",
@@ -12420,13 +12382,13 @@
         "%"
       ]
     },
-    " ",
-    "in ",
+    "，將於 ",
     {
       "i": 3,
       "k": "_gt_value_3",
       "v": "v"
-    }
+    },
+    " 後重設"
   ],
   "8bd6f07136317c8f": "所選環境上沒有任何 Provider 回報訂閱用量限制。",
   "87f5d0c61b335f38": "使用您連結的帳號在 ChatGPT 中檢視用量。",
@@ -12442,8 +12404,7 @@
   "5ab44a24beb33aa7": "{tokens} tokens have no known price",
   "bdd13272e8285146": "Set price",
   "8b7b761c81db9e5c": [
-    "Premium",
-    " ",
+    "進階版 ",
     {
       "t": "span",
       "i": 1,
@@ -12494,14 +12455,13 @@
   "0d4d01729dabc81e": "{count, plural, one {{count} providers} other {{count} providers}}",
   "19ace67a44293eba": "Usage",
   "26f2732fd6317056": [
-    "API estimate excludes",
-    " ",
+    "API 估算不含 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " unpriced records."
+    " 筆未定價記錄。"
   ],
   "6753deea17e91bf5": "ChatGPT shared usage",
   "b3481abb98960bd9": "Totals",
@@ -12556,7 +12516,7 @@
   "3ace8fd09305b601": "Map to",
   "cb4c62402fe1409a": "Automatic pricing after saving",
   "8157cac6d08126b7": [
-    "Counted as ",
+    "計入 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -12597,13 +12557,13 @@
   "259312516a1dbe6f": "檔案名稱",
   "2f48ab2aa0586853": "Defines no workflows",
   "ba5adfa37b55b8c5": [
-    "Line ",
+    "第 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    ":"
+    " 行："
   ],
   "d94eb9ab3201b641": "Delete",
   "84c900d1ae72adc6": "Save",
@@ -12690,7 +12650,7 @@
   "bfad234f016cfa3f": "Why, in a sentence. It goes with whichever answer you pick.",
   "004c41aff9c97873": "Runs",
   "4dc0c244a2419f6c": [
-    "Part of ",
+    "隸屬於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -12698,8 +12658,7 @@
     }
   ],
   "8c303e8335acb135": [
-    "started",
-    " ",
+    "開始於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -12715,8 +12674,7 @@
       "k": "_gt_value_1",
       "v": "v"
     },
-    " said",
-    " ",
+    " 回答：",
     {
       "t": "span",
       "i": 2,
@@ -12726,7 +12684,7 @@
         "v": "v"
       }
     },
-    "."
+    "。"
   ],
   "e7bbf693910057bf": [
     {
@@ -12753,8 +12711,7 @@
     }
   ],
   "a759dccd157d7dae": [
-    "You said",
-    " ",
+    "你回答 ",
     {
       "t": "span",
       "i": 1,
@@ -12764,11 +12721,10 @@
         "v": "v"
       }
     },
-    "."
+    "。"
   ],
   "593b425188346781": [
-    "You said",
-    " ",
+    "你回答 ",
     {
       "t": "span",
       "i": 1,
@@ -12778,7 +12734,7 @@
         "v": "v"
       }
     },
-    ": ",
+    "：",
     {
       "i": 3,
       "k": "_gt_value_3",
@@ -12786,8 +12742,7 @@
     }
   ],
   "3759768c5d342c22": [
-    "answered",
-    " ",
+    "回答於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -12807,15 +12762,13 @@
   "8cebd63fc4c967d5": "僅重新執行失敗的步驟；先前已完成的結果將會保留。",
   "bc1e0a2a0f1e9552": "Needs you",
   "a812f51e970740f1": [
-    "asked",
-    " ",
+    "提問於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "· the run waits for you"
+    " · 執行正在等待你回應"
   ],
   "02dfe6c63fd0b8a1": "Add a reason",
   "19abd94828a3bdbc": "先詢問 Agent",
@@ -12938,13 +12891,13 @@
   "c55ca84447d16b92": "詢問 Agent 關於這些程式碼行…",
   "dd4d954561a97a95": "詢問 Agent",
   "150a57dcd79b7ff4": [
-    "Loading ",
+    "正在載入 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "..."
+    "…"
   ],
   "e2e683ba0b4fa1a6": [
     {
@@ -12991,18 +12944,19 @@
   "960379d8d8e68f9c": "此檔案不在已載入的差異中。",
   "7f374cd57f92706d": "詢問 Agent：",
   "0a94b4b3f28dc66f": [
-    "Stop ",
+    "第 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " of ",
+    " 站，共 ",
     {
       "i": 2,
       "k": "_gt_value_2",
       "v": "v"
-    }
+    },
+    " 站"
   ],
   "8a79c29136eccfc5": "Questions to consider",
   "ece7c08d198323df": "Ask about this stop",
