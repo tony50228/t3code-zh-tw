@@ -93,11 +93,17 @@ describe("Web zh-TW browser runtime", () => {
         .toHaveTextContent("Unregistered preview message for Phase 1A");
       expect(document.documentElement.lang).toBe("zh-TW");
 
-      // English seed present in zh-TW.json uses zh-TW plural rules (count=1 selects "other").
+      // Translated catalog entry uses zh-TW plural rules (count=0/1/2 select "other").
+      expect(
+        m(msg("{count, plural, one {{count} file} other {{count} files}}"), { count: 0 }),
+      ).toBe("0 個檔案");
       expect(
         m(msg("{count, plural, one {{count} file} other {{count} files}}"), { count: 1 }),
-      ).toBe("1 files");
-      await expect.element(screen.getByTestId("seed-plural")).toHaveTextContent("1 files");
+      ).toBe("1 個檔案");
+      expect(
+        m(msg("{count, plural, one {{count} file} other {{count} files}}"), { count: 2 }),
+      ).toBe("2 個檔案");
+      await expect.element(screen.getByTestId("seed-plural")).toHaveTextContent("1 個檔案");
 
       // Missing key falls back to English source with English plural rules (count=1 selects "one").
       expect(

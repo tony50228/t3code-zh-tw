@@ -89,12 +89,94 @@ function findForbiddenTerms(enValue: string, zhTwValue: string): string[] {
   return found;
 }
 
+function collectIcuVariablesInto(message: string, names: Set<string>): void {
+  let i = 0;
+  while (i < message.length) {
+    const ch = message[i];
+    if (ch === "'") {
+      if (message[i + 1] === "'") {
+        i += 2;
+        continue;
+      }
+      if (message[i + 1] === "{" || message[i + 1] === "}" || message[i + 1] === "#") {
+        const nextQuote = message.indexOf("'", i + 1);
+        i = nextQuote === -1 ? message.length : nextQuote + 1;
+        continue;
+      }
+      i += 1;
+      continue;
+    }
+    if (ch !== "{") {
+      i += 1;
+      continue;
+    }
+    // Parse ICU argument `{name}` or `{name, type, ...}`
+    let depth = 1;
+    let j = i + 1;
+    while (j < message.length && depth > 0) {
+      if (message[j] === "'") {
+        if (message[j + 1] === "'") {
+          j += 2;
+          continue;
+        }
+        if (message[j + 1] === "{" || message[j + 1] === "}" || message[j + 1] === "#") {
+          const nq = message.indexOf("'", j + 1);
+          j = nq === -1 ? message.length : nq + 1;
+          continue;
+        }
+        j += 1;
+        continue;
+      }
+      if (message[j] === "{") depth += 1;
+      else if (message[j] === "}") depth -= 1;
+      j += 1;
+    }
+    const inner = message.slice(i + 1, j - 1);
+    const headerMatch = /^\s*([A-Za-z0-9_]+)\s*(?:,\s*([A-Za-z]+)\s*(?:,([\s\S]*))?)?$/.exec(inner);
+    if (headerMatch?.[1]) {
+      names.add(headerMatch[1]);
+      const argType = headerMatch[2];
+      const rest = headerMatch[3];
+      if (rest && (argType === "plural" || argType === "select" || argType === "selectordinal")) {
+        // Recurse into each branch `{...}` body, not the branch keyword itself.
+        let k = 0;
+        while (k < rest.length) {
+          if (rest[k] === "{") {
+            let bDepth = 1;
+            let bEnd = k + 1;
+            while (bEnd < rest.length && bDepth > 0) {
+              if (rest[bEnd] === "'") {
+                if (rest[bEnd + 1] === "'") {
+                  bEnd += 2;
+                  continue;
+                }
+                if (rest[bEnd + 1] === "{" || rest[bEnd + 1] === "}" || rest[bEnd + 1] === "#") {
+                  const nq = rest.indexOf("'", bEnd + 1);
+                  bEnd = nq === -1 ? rest.length : nq + 1;
+                  continue;
+                }
+                bEnd += 1;
+                continue;
+              }
+              if (rest[bEnd] === "{") bDepth += 1;
+              else if (rest[bEnd] === "}") bDepth -= 1;
+              bEnd += 1;
+            }
+            collectIcuVariablesInto(rest.slice(k + 1, bEnd - 1), names);
+            k = bEnd;
+          } else {
+            k += 1;
+          }
+        }
+      }
+    }
+    i = j;
+  }
+}
+
 function extractIcuVariables(message: string): string[] {
   const names = new Set<string>();
-  const pattern = /\{([A-Za-z0-9_]+)(?:\s*,|\s*\})/g;
-  for (const match of message.matchAll(pattern)) {
-    if (match[1]) names.add(match[1]);
-  }
+  collectIcuVariablesInto(message, names);
   return [...names].toSorted();
 }
 
@@ -165,5 +247,88 @@ describe("Web zh-TW catalog", () => {
     }
     expect(markupEntryCount).toBeGreaterThan(0);
     expect(pluralEntryCount).toBeGreaterThan(0);
+  });
+});
+
+describe("extractIcuVariables", () => {
+  it("extracts variables from valid nested ICU plural and select structures", () => {
+    const en =
+      "{role, select, admin {{count, plural, one {{user} approved {count} item} other {{user} approved {count} items}}} other {{user} requested review}}";
+    const zh =
+      "{role, select, admin {{count, plural, other {{user} 已核准 {count} 個項目}}} other {{user} 已請求審查}}";
+
+    expect(extractIcuVariables(en)).toEqual(["count", "role", "user"]);
+    expect(extractIcuVariables(zh)).toEqual(extractIcuVariables(en));
+  });
+
+  it("matches English singular/plural branches against Chinese single other branch", () => {
+    const en = "{textTurns, plural, one {turn} other {{textTurns} turns}}";
+    const zh = "{textTurns, plural, other {{textTurns} 個回合}}";
+
+    expect(extractIcuVariables(en)).toEqual(["textTurns"]);
+    expect(extractIcuVariables(zh)).toEqual(extractIcuVariables(en));
+  });
+
+  it("does not treat English possessive apostrophes as ICU quote escapes", () => {
+    const en = "Check the project's {changeRequest} status before merging {branch}.";
+    const zh = "合併 {branch} 前，請先檢查專案的 {changeRequest} 狀態。";
+
+    expect(extractIcuVariables(en)).toEqual(["branch", "changeRequest"]);
+    expect(extractIcuVariables(zh)).toEqual(extractIcuVariables(en));
+  });
+
+  it("extracts variables from multi-branch select without treating branch keys as variables", () => {
+    const en =
+      "Checkout {term, select, mr {Merge Request {number}} cr {change request {number}} other {Pull Request {number}}}";
+    const zh =
+      "檢出 {term, select, mr {Merge Request {number}} cr {變更請求 {number}} other {Pull Request {number}}}";
+
+    expect(extractIcuVariables(en)).toEqual(["number", "term"]);
+    expect(extractIcuVariables(zh)).toEqual(extractIcuVariables(en));
+  });
+
+  it("ignores ICU escaped brace literals while keeping real variables", () => {
+    const en = "Use '{notAVar}' as literal syntax for {realVar}.";
+    const zh = "將 '{notAVar}' 作為 {realVar} 的字面語法。";
+
+    expect(extractIcuVariables(en)).toEqual(["realVar"]);
+    expect(extractIcuVariables(zh)).toEqual(["realVar"]);
+  });
+
+  it("detects missing variables as a mismatch", () => {
+    const en = "Connected {host} on port {port}.";
+    const zhMissing = "已連線至 {host}。";
+
+    expect(extractIcuVariables(zhMissing)).not.toEqual(extractIcuVariables(en));
+  });
+
+  it("detects extra unknown variables as a mismatch", () => {
+    const en = "Connected to {host}.";
+    const zhExtra = "已連線至 {host}（{region}）。";
+
+    expect(extractIcuVariables(zhExtra)).not.toEqual(extractIcuVariables(en));
+  });
+
+  it("detects renamed plural variables as a mismatch", () => {
+    const en = "{count, plural, one {{count} thread} other {{count} threads}}";
+    const zhRenamed = "{total, plural, other {{total} 個對話串}}";
+
+    expect(extractIcuVariables(zhRenamed)).not.toEqual(extractIcuVariables(en));
+  });
+
+  it("detects unclosed brace arguments as a mismatch", () => {
+    const en = "Signed in as {user}";
+    const zhUnclosed = "已以 {user 登入";
+
+    expect(extractIcuVariables(zhUnclosed)).not.toEqual(extractIcuVariables(en));
+  });
+
+  it("detects accidentally single-quoted variables as a mismatch", () => {
+    const en = "Deleted ''{user}'' from workspace.";
+    const zhBrokenQuote = "已從工作區刪除 '{user}'。";
+
+    expect(extractIcuVariables(en)).toEqual(["user"]);
+    expect(extractIcuVariables(zhBrokenQuote)).toEqual([]);
+    expect(extractIcuVariables(zhBrokenQuote)).not.toEqual(extractIcuVariables(en));
   });
 });
