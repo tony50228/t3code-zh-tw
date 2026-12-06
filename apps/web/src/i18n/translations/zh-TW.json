@@ -3993,7 +3993,7 @@
       "k": "_gt_value_4",
       "v": "v"
     },
-    " 個 token"
+    " Token"
   ],
   "2f41c67ef702413b": [
     "上下文已壓縮 ",
@@ -4011,7 +4011,7 @@
       "k": "_gt_value_3",
       "v": "v"
     },
-    " tokens"
+    " Token"
   ],
   "5e304d3afa0b58f1": "Cut off by a steer",
   "60a0764e22592973": "新模型",
@@ -10482,7 +10482,7 @@
   "d6d3ea46ac979e1c": "了解我們如何處理你的資料，包括 T3 Code 收集的匿名使用資料。",
   "e741b1ab9396053a": "How we handle your data. {telemetryOff}",
   "0bffbbf4d7f780c0": "T3 Code 所使用之相依套件、資源與選用工具的聲明。",
-  "e39a57514be028e9": "審查",
+  "e39a57514be028e9": "檢視",
   "7c0512387c3a42ea": "穩定版",
   "3476687eaa175b32": "每日測試版",
   "0dde92a0e2d0258a": "最新",
