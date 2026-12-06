@@ -3892,6 +3892,7 @@
   ],
   "dff97202cbdaec5b": "Show app",
   "796b81c4875c4feb": [
+    "此 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -5338,8 +5339,7 @@
         "v": "v"
       }
     },
-    " ",
-    "所需的密碼或驗證碼。T3 Code 會將您的回應傳遞給本機 SSH 程序並暫存於記憶體中，以便此主機重複使用，但不會寫入磁碟。"
+    " 所需的密碼或驗證碼。T3 Code 會將您的回應傳遞給本機 SSH 程序並暫存於記憶體中，以便此主機重複使用，但不會寫入磁碟。"
   ],
   "1c26f62937f27d39": "SSH 金鑰可取代密碼，但您的伺服器仍可能要求驗證碼。",
   "7ac4455553fe632a": "繼續",
@@ -7623,15 +7623,14 @@
     "."
   ],
   "432e85a50e2e7964": [
-    "在",
+    "顯示中樞所彙整的每個帳號配額，並列於以下伺服器的 Provider 旁：",
     " ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    " ",
-    "的 Provider 旁顯示中樞所彙整的每個帳號配額。金鑰會保留在該伺服器上。"
+    "。金鑰會保留在該伺服器上。"
   ],
   "2324770ba91371ac": "Endpoint URL",
   "556a695b117565ac": "Hub URL",
@@ -10170,6 +10169,7 @@
   "acbf0b4710755dc1": "Personal",
   "bc714daca44e1826": "Save changes",
   "787b3fff435313e4": [
+    "位於 ",
     {
       "i": 1,
       "k": "_gt_value_1",
@@ -10964,23 +10964,21 @@
       "i": 1,
       "c": "simlock --gateway token create --role agent"
     },
-    " ",
-    "建立一組權杖，或留空待稍後新增。權杖留空時，若該機器的",
-    " ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "AGENT_DEVICE_DAEMON_BASE_URL"
-    },
-    " ",
-    "為此閘道，將使用其",
+    " 建立一組權杖，或留空待稍後新增。權杖留空時，會使用該機器的",
     " ",
     {
       "t": "code",
       "i": 2,
       "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN"
     },
-    "。"
+    "（當其",
+    " ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "AGENT_DEVICE_DAEMON_BASE_URL"
+    },
+    " 為此閘道時）。"
   ],
   "74f3dd9df612bf6b": [
     "用於租借、操作與串流裝置。請執行",
@@ -10990,23 +10988,21 @@
       "i": 1,
       "c": "simlock --gateway token create --role agent"
     },
-    " ",
-    "建立一組權杖，或留空待稍後新增。權杖留空時，若該機器的",
-    " ",
-    {
-      "t": "code",
-      "i": 3,
-      "c": "AGENT_DEVICE_DAEMON_BASE_URL"
-    },
-    " ",
-    "為此閘道，將使用其",
+    " 建立一組權杖，或留空待稍後新增。權杖留空時，會使用該機器的",
     " ",
     {
       "t": "code",
       "i": 2,
       "c": "AGENT_DEVICE_DAEMON_AUTH_TOKEN"
     },
-    "。"
+    "（當其",
+    " ",
+    {
+      "t": "code",
+      "i": 3,
+      "c": "AGENT_DEVICE_DAEMON_BASE_URL"
+    },
+    " 為此閘道時）。"
   ],
   "2ed592dc3ae2e382": "Give the host a label.",
   "19d903b8896fe379": "Enter the gateway's origin, such as https://gateway.example.ts.net:4700.",
@@ -11292,13 +11288,12 @@
     }
   ],
   "216ea20c7b110871": [
-    "伺服器已設定 ",
     {
       "i": 1,
       "k": "_gt_value_1",
       "v": "v"
     },
-    "，因此在取消設定前，它會覆蓋此處選擇的帳號。"
+    " 已設定於伺服器上，因此在取消設定前，它會覆蓋此處選擇的帳號。"
   ],
   "b53527a02b031077": "Clipboard API is unavailable while copying sign-in code.",
   "a9a5c6fe0166c0e3": "無法將登入碼複製到剪貼簿。",
@@ -12880,8 +12875,7 @@
       "i": 1,
       "c": "定義"
     },
-    " ",
-    "下撰寫工作流程，或請 Agent 代勞。",
+    " 下撰寫工作流程，或請 Agent 代勞。",
     " ",
     {
       "t": "a",
