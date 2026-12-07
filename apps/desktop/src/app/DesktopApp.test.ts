@@ -97,6 +97,7 @@ const runStubbedDesktop = (stub: StubbedDesktop) =>
         Effect.provide(NodeCrypto.layer),
         Effect.provideService(DesktopAppIdentity.DesktopAppIdentity, {
           resolveUserDataPath: Effect.succeed("/isolated/userdata"),
+          validateDataPaths: Effect.void,
           configure: stub.record("identity"),
         } as DesktopAppIdentity.DesktopAppIdentity["Service"]),
         Effect.provideService(ElectronApp.ElectronApp, {

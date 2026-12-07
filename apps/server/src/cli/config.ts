@@ -1,4 +1,9 @@
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NetService from "@t3tools/shared/Net";
+import {
+  assertSafeT3zhDataPath,
+  resolveDefaultAppDataDirectory,
+} from "@t3tools/shared/officialPathGuard";
 import { isWildcardHost, normalizeHostname } from "@t3tools/shared/hostClassification";
 import {
   OtlpHeadersFromString,
@@ -46,7 +51,7 @@ const hostFlag = Flag.String("host").pipe(
 );
 export const baseDirFlag = Flag.String("base-dir").pipe(
   Flag.withDescription(
-    "Explicit T3 Code data directory; runtime state is stored under userdata (equivalent to T3CODE_HOME).",
+    "Explicit T3ZH Studio data directory; runtime state is stored under userdata (equivalent to T3ZH_HOME).",
   ),
   Flag.optional,
 );
@@ -139,7 +144,11 @@ const EnvServerConfig = Config.all({
   ),
   port: Config.Port("T3CODE_PORT").pipe(Config.option, Config.map(Option.getOrUndefined)),
   host: Config.String("T3CODE_HOST").pipe(Config.option, Config.map(Option.getOrUndefined)),
-  t3Home: Config.String("T3CODE_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  t3Home: Config.String("T3ZH_HOME").pipe(Config.option, Config.map(Option.getOrUndefined)),
+  ambientOfficialT3Home: Config.String("T3CODE_HOME").pipe(
+    Config.option,
+    Config.map(Option.getOrUndefined),
+  ),
   devUrl: Config.URL("VITE_DEV_SERVER_URL").pipe(Config.option, Config.map(Option.getOrUndefined)),
   devAllowedOrigins: Config.String("T3CODE_DEV_ALLOWED_ORIGINS").pipe(
     Config.withDefault(""),
@@ -332,6 +341,35 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   const derivedPaths = yield* ServerConfig.deriveServerPaths(baseDir, devUrl, {
     baseDirIsExplicit: Option.isSome(explicitBaseDir),
   });
+  const homeDirectory = yield* HostProcess.HomeDirectory;
+  const platform = yield* HostProcess.Platform;
+  const processEnv = yield* HostProcess.Environment;
+  const appDataDirectory = resolveDefaultAppDataDirectory({
+    homeDirectory,
+    platform,
+    env: processEnv,
+    joinPath: path.join,
+  });
+  yield* assertSafeT3zhDataPath({
+    label: "baseDir",
+    candidatePath: baseDir,
+    homeDirectory,
+    appDataDirectory,
+    platform,
+    ambientT3CodeHome: env.ambientOfficialT3Home,
+  }).pipe(
+    Effect.andThen(
+      assertSafeT3zhDataPath({
+        label: "stateDir",
+        candidatePath: derivedPaths.stateDir,
+        homeDirectory,
+        appDataDirectory,
+        platform,
+        ambientT3CodeHome: env.ambientOfficialT3Home,
+      }),
+    ),
+    Effect.mapError((error) => new CliError.UserError({ cause: error.message })),
+  );
   // An interactive CLI must not start over a discovered server. Lifetime locking
   // and supervisor handoff are separate; this preflight cannot arbitrate two starts.
   if (options?.rejectRunningServer && mode === "web") {

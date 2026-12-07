@@ -1,3 +1,7 @@
+import {
+  assertSafeT3zhDataPath,
+  type OfficialDataPathConflictError,
+} from "@t3tools/shared/officialPathGuard";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
@@ -25,8 +29,9 @@ export class DesktopAppIdentity extends Context.Service<
   {
     readonly resolveUserDataPath: Effect.Effect<
       string,
-      DesktopUserData.DesktopUserDataInitializationError
+      DesktopUserData.DesktopUserDataInitializationError | OfficialDataPathConflictError
     >;
+    readonly validateDataPaths: Effect.Effect<void, OfficialDataPathConflictError>;
     readonly configure: Effect.Effect<void>;
   }
 >()("@t3tools/desktop/app/DesktopAppIdentity") {}
@@ -89,6 +94,26 @@ export const make = Effect.gen(function* () {
     Effect.provide(userDataContext),
   );
 
+  const validateDataPaths = Effect.gen(function* () {
+    const ambientT3CodeHome = Option.getOrUndefined(environment.ambientOfficialT3Home);
+    yield* assertSafeT3zhDataPath({
+      label: "baseDir",
+      candidatePath: environment.baseDir,
+      homeDirectory: environment.homeDirectory,
+      appDataDirectory: environment.appDataDirectory,
+      platform: environment.platform,
+      ambientT3CodeHome,
+    });
+    yield* assertSafeT3zhDataPath({
+      label: "stateDir",
+      candidatePath: environment.stateDir,
+      homeDirectory: environment.homeDirectory,
+      appDataDirectory: environment.appDataDirectory,
+      platform: environment.platform,
+      ambientT3CodeHome,
+    });
+  }).pipe(Effect.provide(userDataContext));
+
   const configure = Effect.gen(function* () {
     const commitHash = yield* resolveAboutCommitHash;
     // Electron strips spaces but keeps parentheses in its User-Agent token, breaking Turnstile in preview sessions.
@@ -117,6 +142,7 @@ export const make = Effect.gen(function* () {
 
   return DesktopAppIdentity.of({
     resolveUserDataPath: userDataPath,
+    validateDataPaths,
     configure,
   });
 });

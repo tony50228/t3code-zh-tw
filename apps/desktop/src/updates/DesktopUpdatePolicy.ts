@@ -29,58 +29,32 @@ export class DesktopUpdatePolicy extends Context.Service<DesktopUpdatePolicy, Up
   "@t3tools/desktop/updates/DesktopUpdatePolicy",
 ) {}
 
-export const unmanagedUpdatePolicy: UpdatePolicy = {
-  mode: "auto",
+export const AUTO_UPDATES_HARD_DISABLED_MESSAGE = "Automatic updates are disabled in T3ZH Studio.";
+
+const disabledT3zhUpdatePolicy: UpdatePolicy = {
+  mode: "off",
   feedUrl: undefined,
-  allowNightly: true,
-  message: null,
+  allowNightly: false,
+  message: AUTO_UPDATES_HARD_DISABLED_MESSAGE,
 };
 
-function resolveUpdatePolicy(document: ManagedPolicyDocument | undefined): UpdatePolicy {
-  const updates = document?.limits?.updates;
-  if (document === undefined || updates === undefined) return unmanagedUpdatePolicy;
-  return {
-    mode: updates.mode,
-    feedUrl: updates.feedUrl,
-    allowNightly: updates.allowNightly ?? true,
-    message: managedUpdatesMessage(document.organization),
-  };
+export const unmanagedUpdatePolicy: UpdatePolicy = disabledT3zhUpdatePolicy;
+
+function resolveUpdatePolicy(_document: ManagedPolicyDocument | undefined): UpdatePolicy {
+  // Auto-updates and managed feedUrl overrides are hard-disabled in T3ZH Studio.
+  return disabledT3zhUpdatePolicy;
 }
 
 const { logInfo, logError } = DesktopObservability.makeComponentLogger("desktop-update-policy");
 
 const make = Effect.gen(function* () {
-  return yield* (yield* DesktopManagedPolicy.DesktopManagedPolicy).read.pipe(
-    Effect.map((found) => ({
-      source: found?.source,
-      policy: resolveUpdatePolicy(found?.document),
-    })),
-    Effect.tap(({ source, policy }) =>
-      policy.message === null
-        ? Effect.void
-        : logInfo("managed policy restricts updates", {
-            source,
-            mode: policy.mode,
-            customFeed: policy.feedUrl !== undefined,
-            allowNightly: policy.allowNightly,
-          }),
-    ),
-    Effect.map(({ policy }) => policy),
-    Effect.catchTags({
-      ManagedPolicyFileError: (error) =>
-        logError("updates are off because the managed policy cannot be used", {
-          path: error.path,
-          reason: error.reason,
-        }).pipe(
-          Effect.as<UpdatePolicy>({
-            mode: "off",
-            feedUrl: undefined,
-            allowNightly: false,
-            message: `Updates are off because T3 Code cannot use the managed policy at ${error.path}. Contact your administrator.`,
-          }),
-        ),
-    }),
-  );
+  // Always fail closed with updates off; ignore DesktopManagedPolicy feedUrl overrides.
+  yield* logInfo("automatic updates are hard-disabled in T3ZH Studio");
+  void DesktopManagedPolicy;
+  void managedUpdatesMessage;
+  void logError;
+  void resolveUpdatePolicy;
+  return disabledT3zhUpdatePolicy;
 });
 
 export const layer = Layer.effect(DesktopUpdatePolicy, make);

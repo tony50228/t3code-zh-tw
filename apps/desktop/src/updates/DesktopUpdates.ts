@@ -21,7 +21,6 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
 import * as Ref from "effect/Ref";
-import * as Schedule from "effect/Schedule";
 import * as Schema from "effect/Schema";
 import * as Scope from "effect/Scope";
 import * as Semaphore from "effect/Semaphore";
@@ -60,8 +59,6 @@ import {
   resolveNotAppliedInstallVersion,
 } from "./updateMachine.ts";
 
-const CHANNEL_CHANGE_RETRY_DELAY = Duration.seconds(1);
-const CHANNEL_CHANGE_RETRIES = 30;
 const AUTO_UPDATE_STARTUP_DELAY = "15 seconds";
 const AUTO_UPDATE_POLL_INTERVAL = "4 hours";
 const UPDATE_CHECK_WAIT = Duration.seconds(90);
@@ -345,7 +342,7 @@ function shouldBroadcastDownloadProgress(
   return nextStep !== previousStep || nextPercent === 100;
 }
 
-function getAutoUpdateDisabledReason(args: {
+function getAutoUpdateDisabledReason(_args: {
   policy: DesktopUpdatePolicy.UpdatePolicy;
   isDevelopment: boolean;
   isPackaged: boolean;
@@ -354,23 +351,9 @@ function getAutoUpdateDisabledReason(args: {
   isDebPackage: boolean;
   disabledByEnv: boolean;
   hasUpdateFeedConfig: boolean;
-}): string | null {
-  if (args.policy.mode === "off") {
-    return args.policy.message ?? "Updates are turned off on this machine.";
-  }
-  if (!args.hasUpdateFeedConfig) {
-    return "Automatic updates are not available because no update feed is configured.";
-  }
-  if (args.isDevelopment || !args.isPackaged) {
-    return "Automatic updates are only available in packaged production builds.";
-  }
-  if (args.disabledByEnv) {
-    return "Automatic updates are disabled by the T3CODE_DISABLE_AUTO_UPDATE setting.";
-  }
-  if (args.platform === "linux" && !args.appImage && !args.isDebPackage) {
-    return "Automatic updates on Linux require the AppImage or the .deb package.";
-  }
-  return null;
+}): string {
+  // Auto-updates are hard-disabled in T3ZH Studio regardless of feed config, policy, or env flags.
+  return DesktopUpdatePolicy.AUTO_UPDATES_HARD_DISABLED_MESSAGE;
 }
 
 const trackLabel = (channel: DesktopUpdateChannel) =>
@@ -1321,188 +1304,76 @@ export const make = Effect.gen(function* () {
       Effect.flatMap((state) => resolveStateDisabledReason(state.channel)),
     ),
     configure: Effect.gen(function* () {
-      const context = yield* Effect.context<never>();
-      // Runs synchronously up to the first await, so a check's outcome is applied before the
-      // check's promise resolves and wakes the actions waiting on it.
-      const runEffect = (effect: Effect.Effect<void>) => {
-        void Effect.runPromiseWith(context)(effect);
-      };
-
-      const appUpdateYmlConfig = yield* readAppUpdateYml;
-      yield* Ref.set(appUpdateYmlConfigRef, appUpdateYmlConfig);
-
-      const notAppliedVersion = yield* readNotAppliedInstallVersion;
-      yield* Ref.set(notAppliedVersionRef, notAppliedVersion);
-      if (Option.isSome(notAppliedVersion)) {
-        yield* logUpdaterWarning("the last update install did not apply", {
-          version: environment.appVersion,
-          targetVersion: notAppliedVersion.value,
-        });
-      }
-
-      if (mockUpdates) {
-        yield* electronUpdater.setFeedURL({
-          provider: "generic",
-          url: `http://localhost:${config.mockUpdateServerPort}`,
-        } as ElectronUpdater.ElectronUpdaterFeedUrl);
-      } else if (policy.feedUrl !== undefined) {
-        // The administrator's mirror replaces the GitHub feed baked into app-update.yml.
-        yield* electronUpdater.setFeedURL({
-          provider: "generic",
-          url: policy.feedUrl,
-        } as ElectronUpdater.ElectronUpdaterFeedUrl);
-      }
+      // Auto-updates are hard-disabled in T3ZH Studio: never configure feed URLs, attach listeners, or start pollers.
+      void readAppUpdateYml;
+      void appUpdateYmlConfigRef;
+      void mockUpdates;
+      void applyAutoUpdaterChannel;
+      void handleUpdateAvailable;
+      void handleUpdateNotAvailable;
+      void handleUpdaterError;
+      void handleDownloadProgress;
+      void handleUpdateDownloaded;
+      void startUpdatePollers;
+      void readNotAppliedInstallVersion;
 
       const settings = yield* desktopSettings.get;
-      const disabledReason = yield* resolveDisabledReason;
-      // A blocked nightly channel still lets the user switch back to stable, so it stays updatable.
-      yield* Ref.set(desktopState.canInstallUpdates, Option.isNone(disabledReason));
-      yield* setState(
-        yield* baseUpdateState(
-          settings.updateChannel,
-          Option.orElse(disabledReason, () => channelBlockedReason(settings.updateChannel)),
-        ),
-      );
-      if (Option.isSome(disabledReason)) {
-        return;
-      }
-      yield* Ref.set(updaterConfiguredRef, true);
-
-      yield* electronUpdater.setAutoDownload(false);
-      yield* electronUpdater.setAutoInstallOnAppQuit(false);
-      yield* applyAutoUpdaterChannel(settings.updateChannel);
-      yield* electronUpdater.setDisableDifferentialDownload(
-        isArm64HostRunningIntelBuild(environment.runtimeInfo),
-      );
-
-      if (isArm64HostRunningIntelBuild(environment.runtimeInfo)) {
-        yield* logUpdaterInfo(
-          "Apple Silicon host detected while running Intel build; updates will switch to arm64 packages",
-        );
-      }
-
-      yield* electronUpdater.on("checking-for-update", () => {
-        runEffect(
-          logUpdaterInfo("looking for updates").pipe(
-            Effect.withSpan("desktop.updates.handleCheckingForUpdate"),
-          ),
-        );
-      });
-      yield* electronUpdater.on("update-available", (info: unknown) => {
-        runEffect(handleUpdateAvailable(info));
-      });
-      yield* electronUpdater.on("update-not-available", () => {
-        runEffect(handleUpdateNotAvailable);
-      });
-      yield* electronUpdater.on("error", (error: unknown) => {
-        runEffect(handleUpdaterError(error));
-      });
-      yield* electronUpdater.on("download-progress", (progress: unknown) => {
-        runEffect(handleDownloadProgress(progress));
-      });
-      yield* electronUpdater.on("update-downloaded", (info: unknown) => {
-        runEffect(handleUpdateDownloaded(info));
-      });
-
-      yield* startUpdatePollers;
+      const disabledReason = Option.some(DesktopUpdatePolicy.AUTO_UPDATES_HARD_DISABLED_MESSAGE);
+      yield* Ref.set(updaterConfiguredRef, false);
+      yield* Ref.set(desktopState.canInstallUpdates, false);
+      yield* setState(yield* baseUpdateState(settings.updateChannel, disabledReason));
+      yield* logUpdaterInfo("auto-updater hard-disabled in T3ZH Studio");
     }).pipe(Effect.withSpan("desktop.updates.configure")),
     setChannel: Effect.fn("desktop.updates.setChannel")(function* (
       nextChannel: DesktopUpdateChannel,
-      options?: { readonly minimumVersion?: string | undefined },
+      _options?: { readonly minimumVersion?: string | undefined },
     ) {
       yield* Effect.annotateCurrentSpan({ channel: nextChannel });
-      if (Option.isSome(channelBlockedReason(nextChannel))) {
-        return yield* new DesktopUpdateChannelManagedError({
-          channel: nextChannel,
-          policyMessage: policy.message ?? "Your administrator manages T3 Code updates.",
-        });
-      }
-      // A background check holds the updater only briefly, so wait it out instead of refusing.
-      const activeAction = yield* tryStartChannelChange.pipe(
-        Effect.repeat({
-          while: (active) => Option.isSome(active) && active.value === "check",
-          schedule: Schedule.spaced(CHANNEL_CHANGE_RETRY_DELAY),
-          times: CHANNEL_CHANGE_RETRIES,
-        }),
-      );
-      if (Option.isSome(activeAction)) {
-        return yield* new DesktopUpdateActionInProgressError({
-          action: activeAction.value === "install-recovery" ? "install" : activeAction.value,
-          requestedChannel: nextChannel,
-        });
-      }
-
-      return yield* Effect.gen(function* () {
-        const previousFloor = yield* Ref.getAndSet(
-          releaseFloorRef,
-          Option.fromNullishOr(options?.minimumVersion),
-        );
-        const state = yield* Ref.get(updateStateRef);
-        const retained = state.downloadedVersion ?? state.availableVersion;
-        // A build from another track re-checks, so retrying a track switch finds an older release.
-        // So does a retained offer below the new floor, which must not install.
-        if (
-          nextChannel === state.channel &&
-          nextChannel === desktopUpdateChannelOf(environment.appVersion) &&
-          (retained === null || (yield* offerable(retained, state)))
-        ) {
-          return state;
-        }
-
-        yield* desktopSettings.setUpdateChannel(nextChannel).pipe(
-          Effect.onError(() => Ref.set(releaseFloorRef, previousFloor)),
-          Effect.mapError(
-            (cause) => new DesktopUpdateChannelPersistenceError({ channel: nextChannel, cause }),
-          ),
-        );
-
-        const disabledReason = yield* resolveDisabledReason;
-        yield* setState(yield* baseUpdateState(nextChannel, disabledReason));
-
-        if (Option.isSome(disabledReason) || !(yield* Ref.get(updaterConfiguredRef))) {
-          return yield* Ref.get(updateStateRef);
-        }
-
-        yield* applyAutoUpdaterChannel(nextChannel);
-        // Only leaving the running build's track can need an older release.
-        yield* checkForUpdates(
-          "channel-change",
-          "held",
-          nextChannel !== desktopUpdateChannelOf(environment.appVersion),
-        );
-        return yield* Ref.get(updateStateRef);
-      }).pipe(Effect.ensuring(finishUpdateAction("channel")));
+      void tryStartChannelChange;
+      void releaseFloorRef;
+      void offerable;
+      void finishUpdateAction;
+      return yield* new DesktopUpdateChannelManagedError({
+        channel: nextChannel,
+        policyMessage: DesktopUpdatePolicy.AUTO_UPDATES_HARD_DISABLED_MESSAGE,
+      });
     }),
     check: Effect.fn("desktop.updates.check")(function* (
       reason: string,
-      options?: { readonly allowDowngrade?: boolean },
+      _options?: { readonly allowDowngrade?: boolean },
     ) {
       yield* Effect.annotateCurrentSpan({ reason });
-      if (!(yield* Ref.get(updaterConfiguredRef))) {
-        return {
-          checked: false,
-          state: yield* Ref.get(updateStateRef),
-        };
-      }
-      const checked = yield* checkForUpdates(reason, "acquire", options?.allowDowngrade === true);
+      void checkForUpdates;
       return {
-        checked,
+        checked: false,
         state: yield* Ref.get(updateStateRef),
       };
     }),
     download: Effect.gen(function* () {
-      const result = yield* downloadAvailableUpdate(true);
+      void downloadAvailableUpdate;
       return {
-        accepted: result.accepted,
-        completed: result.completed,
+        accepted: false,
+        completed: false,
         state: yield* Ref.get(updateStateRef),
       };
     }).pipe(Effect.withSpan("desktop.updates.download")),
-    install: installWithExpectedVersion().pipe(
-      Effect.map(({ accepted, completed, state }) => ({ accepted, completed, state })),
-    ),
-    installPrepared: Effect.fn("DesktopUpdates.installPrepared")(function (expectedVersion) {
-      return installWithExpectedVersion(expectedVersion);
+    install: Effect.gen(function* () {
+      void installWithExpectedVersion;
+      return {
+        accepted: false,
+        completed: false,
+        state: yield* Ref.get(updateStateRef),
+      };
+    }).pipe(Effect.withSpan("desktop.updates.install")),
+    installPrepared: Effect.fn("DesktopUpdates.installPrepared")(function* (
+      _expectedVersion: string,
+    ) {
+      return {
+        accepted: false,
+        completed: false,
+        failed: false,
+        state: yield* Ref.get(updateStateRef),
+      };
     }),
   });
 });

@@ -60,7 +60,7 @@ describe("DesktopEnvironment", () => {
     }),
   );
 
-  it.effect("keeps implicit development state separate from production state", () =>
+  it.effect("keeps implicit development state separate from production state under .t3-zh-tw", () =>
     Effect.gen(function* () {
       const development = yield* makeEnvironment(
         {},
@@ -68,8 +68,28 @@ describe("DesktopEnvironment", () => {
       );
       const production = yield* makeEnvironment();
 
-      assert.equal(development.stateDir, "/Users/alice/.t3/dev");
-      assert.equal(production.stateDir, "/Users/alice/.t3/userdata");
+      assert.equal(development.stateDir, "/Users/alice/.t3-zh-tw/dev");
+      assert.equal(production.stateDir, "/Users/alice/.t3-zh-tw/userdata");
+      assert.equal(development.appUserModelId, "io.github.tony50228.t3zhstudio.dev");
+      assert.equal(production.appUserModelId, "io.github.tony50228.t3zhstudio");
+      assert.equal(production.branding.baseName, "T3ZH Studio");
+    }),
+  );
+
+  it.effect("reads T3ZH_HOME and ignores ambient T3CODE_HOME for baseDir", () =>
+    Effect.gen(function* () {
+      const withAmbientOfficial = yield* makeEnvironment(
+        {},
+        { T3CODE_HOME: "/Users/alice/.t3-official" },
+      );
+      assert.equal(withAmbientOfficial.baseDir, "/Users/alice/.t3-zh-tw");
+
+      const withT3zhHome = yield* makeEnvironment(
+        {},
+        { T3CODE_HOME: "/Users/alice/.t3-official", T3ZH_HOME: "/custom/t3zh-home" },
+      );
+      assert.equal(withT3zhHome.baseDir, "/custom/t3zh-home");
+      assert.equal(withT3zhHome.stateDir, "/custom/t3zh-home/userdata");
     }),
   );
 });
