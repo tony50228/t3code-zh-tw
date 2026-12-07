@@ -334,10 +334,51 @@ async function pathExists(target: string): Promise<boolean> {
 
 const MANAGED_SERVICE_ENV_NAMES = new Set([
   "PATH",
+  "T3ZH_HOME",
   "T3CODE_HOME",
   "T3_BOOT_SERVICE_UNIT",
   SERVICE_LAUNCHER_CONTEXT_ENV,
 ]);
+
+function readLauncherEnvVar(
+  env: NodeJS.ProcessEnv,
+  name: string,
+  windows: boolean,
+): string | undefined {
+  if (!windows) {
+    const trimmed = env[name]?.trim();
+    return trimmed && trimmed.length > 0 ? trimmed : undefined;
+  }
+  const target = name.toLowerCase();
+  const matches: Array<readonly [string, string]> = [];
+  for (const [key, value] of Object.entries(env)) {
+    if (key.toLowerCase() !== target || value === undefined) continue;
+    matches.push([key, value.trim()]);
+  }
+  if (matches.length === 0) return undefined;
+  const distinct = new Set(matches.map(([, value]) => value));
+  if (distinct.size > 1) {
+    throw new Error(
+      `T3ZH Studio refused to start because conflicting case variants of ${name} are set (${matches.map(([key]) => key).join(", ")}).`,
+    );
+  }
+  const resolved = matches[0]![1];
+  return resolved.length > 0 ? resolved : undefined;
+}
+
+function stripLauncherEnvVars(
+  env: NodeJS.ProcessEnv,
+  names: ReadonlyArray<string>,
+  windows: boolean,
+): NodeJS.ProcessEnv {
+  const blocked = windows ? new Set(names.map((name) => name.toLowerCase())) : new Set(names);
+  const result: NodeJS.ProcessEnv = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (blocked.has(windows ? key.toLowerCase() : key)) continue;
+    result[key] = value;
+  }
+  return result;
+}
 
 export async function readServiceEnvironment(
   baseDir: string,
@@ -804,7 +845,7 @@ async function terminateChild(
 }
 
 /** Task Scheduler names are machine-wide, so each Windows account runs its own task. */
-export const serviceTaskName = (domain: string, userName: string) => `t3code-${domain}-${userName}`;
+export const serviceTaskName = (domain: string, userName: string) => `t3zh-${domain}-${userName}`;
 
 export const serviceLauncherLockPath = (baseDir: string) =>
   NodePath.join(baseDir, "runtime", SERVICE_LAUNCHER_LOCK_FILE);
@@ -1587,14 +1628,14 @@ export interface LauncherOptions {
 }
 
 export async function main(options: LauncherOptions = {}): Promise<void> {
-  const baseDir = options.baseDir ?? process.env.T3CODE_HOME;
+  // oxlint-disable-next-line t3code/no-global-process-runtime -- Standalone launcher has no Effect runtime.
+  const windows = process.platform === "win32";
+  const baseDir = options.baseDir ?? readLauncherEnvVar(process.env, "T3ZH_HOME", windows);
   if (baseDir === undefined || baseDir.trim() === "") {
-    throw new Error("T3CODE_HOME is required by the T3 Code service launcher.");
+    throw new Error("T3ZH_HOME is required by the T3ZH Studio service launcher.");
   }
   const output =
     options.logFile === undefined ? undefined : NodeFS.openSync(options.logFile, "a", 0o600);
-  // oxlint-disable-next-line t3code/no-global-process-runtime -- Standalone launcher has no Effect runtime.
-  const windows = process.platform === "win32";
   let logTimer: NodeJS.Timeout | undefined;
   // A failed stderr write (ENOSPC on a redirected log) is emitted asynchronously; without a listener it is fatal.
   process.stderr.on("error", () => undefined);
@@ -1602,8 +1643,8 @@ export async function main(options: LauncherOptions = {}): Promise<void> {
     // What the service manager started the launcher with. It locates the unit; service.env
     // changes only what the server gets.
     const managerEnvironment = {
-      ...process.env,
-      T3CODE_HOME: baseDir,
+      ...stripLauncherEnvVars(process.env, ["T3CODE_HOME", "T3ZH_HOME"], windows),
+      T3ZH_HOME: baseDir,
       ...(options.serviceUnit === undefined ? {} : { [SERVICE_UNIT_ENV]: options.serviceUnit }),
     };
     const environment = await readServiceEnvironment(baseDir, managerEnvironment);

@@ -43,11 +43,7 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
     readonly platform: NodeJS.Platform;
     readonly homeDirectory?: string;
     readonly ambientOfficialT3Home?: Option.Option<string>;
-  }): Effect.fn.Return<
-    string,
-    DesktopUserDataInitializationError | OfficialDataPathConflictError,
-    FileSystem.FileSystem | Path.Path
-  > {
+  }): Effect.fn.Return<string, OfficialDataPathConflictError, FileSystem.FileSystem | Path.Path> {
     const path = yield* Path.Path;
     const folderName = input.isDevelopment ? "t3zh-studio-dev" : "t3zh-studio";
     const destinationPath = path.join(input.appDataDirectory, folderName);
@@ -65,6 +61,38 @@ export const resolveUserDataPath = Effect.fn("desktop.userData.resolveUserDataPa
       platform: input.platform,
       ambientT3CodeHome,
     });
+  },
+);
+
+export const validateDesktopDataPaths = Effect.fn("desktop.userData.validateDesktopDataPaths")(
+  function* (input: {
+    readonly appDataDirectory: string;
+    readonly baseDir: string;
+    readonly stateDir: string;
+    readonly isDevelopment: boolean;
+    readonly platform: NodeJS.Platform;
+    readonly homeDirectory: string;
+    readonly ambientOfficialT3Home: Option.Option<string>;
+  }): Effect.fn.Return<string, OfficialDataPathConflictError, FileSystem.FileSystem | Path.Path> {
+    const ambientT3CodeHome = Option.getOrUndefined(input.ambientOfficialT3Home);
+    const userDataPath = yield* resolveUserDataPath(input);
+    yield* assertSafeT3zhDataPath({
+      label: "baseDir",
+      candidatePath: input.baseDir,
+      homeDirectory: input.homeDirectory,
+      appDataDirectory: input.appDataDirectory,
+      platform: input.platform,
+      ambientT3CodeHome,
+    });
+    yield* assertSafeT3zhDataPath({
+      label: "stateDir",
+      candidatePath: input.stateDir,
+      homeDirectory: input.homeDirectory,
+      appDataDirectory: input.appDataDirectory,
+      platform: input.platform,
+      ambientT3CodeHome,
+    });
+    return userDataPath;
   },
 );
 

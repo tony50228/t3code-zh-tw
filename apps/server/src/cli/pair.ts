@@ -18,7 +18,6 @@ import {
   readTailscaleServeRootHolder,
   readTailscaleStatus,
 } from "@t3tools/tailscale";
-import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -34,7 +33,6 @@ import * as EnvironmentAuth from "../auth/EnvironmentAuth.ts";
 import * as ServerConfig from "../config.ts";
 import * as ManagedLimits from "../policy/managedLimits.ts";
 import * as ManagedPolicy from "../policy/ManagedPolicy.ts";
-import { resolveBaseDir } from "../os-jank.ts";
 import {
   type PersistedServerRuntimeState,
   isProcessAlive,
@@ -47,7 +45,7 @@ import {
   resolveHeadlessConnectionString,
 } from "../startupAccess.ts";
 import { authScopesFlag } from "./authScopes.ts";
-import { baseDirFlag, DurationFromString } from "./config.ts";
+import { baseDirFlag, DurationFromString, resolveSafeBaseDir } from "./config.ts";
 import { hostShellWord, resolveHostCliCommand } from "./invocation.ts";
 
 const WELL_KNOWN_ENVIRONMENT_PATH = "/.well-known/t3/environment";
@@ -276,7 +274,11 @@ const discoverPairTarget = Effect.fn("pair.discoverPairTarget")(function* (
   let inLinkedWorktree = false;
   const hasExplicitBaseDir = explicitBaseDir !== undefined && explicitBaseDir.trim().length > 0;
   if (hasExplicitBaseDir) {
-    bases.push(yield* resolveBaseDir(explicitBaseDir));
+    const resolved = yield* resolveSafeBaseDir({
+      explicitBaseDir,
+      stateSubdirs: ["userdata", "dev"],
+    });
+    bases.push(resolved.baseDir);
   } else {
     // Same precedence as dev-runner: inside a linked worktree only its own
     // `.t3` counts. Minting opens the target database with this checkout's
@@ -284,11 +286,18 @@ const discoverPairTarget = Effect.fn("pair.discoverPairTarget")(function* (
     // install with unreleased schema.
     const worktreeHome = yield* resolveWorktreeT3Home(yield* HostProcess.WorkingDirectory);
     if (worktreeHome !== undefined) {
-      bases.push(worktreeHome);
+      const resolved = yield* resolveSafeBaseDir({
+        explicitBaseDir: worktreeHome,
+        skipEnvT3Home: true,
+        stateSubdirs: ["userdata", "dev"],
+      });
+      bases.push(resolved.baseDir);
       inLinkedWorktree = true;
     } else {
-      const envHome = yield* Config.String("T3ZH_HOME").pipe(Config.option);
-      bases.push(yield* resolveBaseDir(Option.getOrUndefined(envHome)));
+      const resolved = yield* resolveSafeBaseDir({
+        stateSubdirs: ["userdata", "dev"],
+      });
+      bases.push(resolved.baseDir);
     }
   }
 

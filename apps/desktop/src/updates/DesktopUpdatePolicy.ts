@@ -38,8 +38,6 @@ const disabledT3zhUpdatePolicy: UpdatePolicy = {
   message: AUTO_UPDATES_HARD_DISABLED_MESSAGE,
 };
 
-export const unmanagedUpdatePolicy: UpdatePolicy = disabledT3zhUpdatePolicy;
-
 function resolveUpdatePolicy(_document: ManagedPolicyDocument | undefined): UpdatePolicy {
   // Auto-updates and managed feedUrl overrides are hard-disabled in T3ZH Studio.
   return disabledT3zhUpdatePolicy;
@@ -59,5 +57,5 @@ const make = Effect.gen(function* () {
 
 export const layer = Layer.effect(DesktopUpdatePolicy, make);
 
-export const layerTest = (policy: UpdatePolicy = unmanagedUpdatePolicy) =>
+export const layerTest = (policy: UpdatePolicy = disabledT3zhUpdatePolicy) =>
   Layer.succeed(DesktopUpdatePolicy, policy);

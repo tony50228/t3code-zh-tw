@@ -10,8 +10,7 @@ import * as ChildProcess from "effect/process/ChildProcess";
 import * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import * as PreviewBrowserHost from "../preview/PreviewBrowserHost.ts";
-import { resolveBaseDir } from "../os-jank.ts";
-import { baseDirFlag } from "./config.ts";
+import { baseDirFlag, resolveCliHomeEnv, resolveSafeBaseDir } from "./config.ts";
 import { resolveRootCliCommand } from "./invocation.ts";
 
 export class BrowserSetupStepError extends Schema.TaggedError<BrowserSetupStepError>()(
@@ -39,11 +38,20 @@ const runStep = Effect.fn("browserSetup.runStep")(function* (
   }
 });
 
-/** Under sudo, an unspecified home uses the invoking user's ~/.t3. */
+/** Under sudo, an unspecified home uses the invoking user's ~/.t3-zh-tw. */
 const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Option.Option<string>) {
   const env = yield* HostProcess.Environment;
-  const raw = Option.getOrUndefined(explicit) ?? env.T3ZH_HOME;
-  if (raw !== undefined || env.SUDO_USER === undefined) return yield* resolveBaseDir(raw);
+  const { t3Home } = yield* resolveCliHomeEnv();
+  const explicitValue = Option.getOrUndefined(explicit);
+  const hasExplicit =
+    (explicitValue !== undefined && explicitValue.trim().length > 0) || t3Home !== undefined;
+  if (hasExplicit || env.SUDO_USER === undefined) {
+    const resolved = yield* resolveSafeBaseDir({
+      explicitBaseDir: explicitValue,
+      stateSubdirs: ["userdata"],
+    });
+    return { baseDir: resolved.baseDir, hasExplicit: resolved.hasExplicitBaseDir };
+  }
   const spawner = yield* ChildProcessSpawner.ChildProcessSpawner;
   const entry = yield* spawner
     .string(
@@ -52,7 +60,12 @@ const setupBaseDir = Effect.fn("browserSetup.baseDir")(function* (explicit: Opti
     .pipe(Effect.orElseSucceed(() => ""));
   const home = entry.trim().split(":")[5];
   const path = yield* Path.Path;
-  return home ? path.join(home, ".t3") : yield* resolveBaseDir(undefined);
+  const resolved = yield* resolveSafeBaseDir({
+    fallbackBaseDir: home ? path.join(home, ".t3-zh-tw") : undefined,
+    skipEnvT3Home: true,
+    stateSubdirs: ["userdata"],
+  });
+  return { baseDir: resolved.baseDir, hasExplicit: false };
 });
 
 const aptOffers = Effect.fn("browserSetup.aptOffers")(function* (name: string) {
@@ -115,11 +128,11 @@ const browserSetupCommand = Command.make("setup", { baseDir: baseDirFlag }).pipe
       const fs = yield* FileSystem.FileSystem;
       const isRoot = (yield* HostProcess.UserId) === 0;
       const env = yield* HostProcess.Environment;
-      const baseDirPath = yield* setupBaseDir(baseDir);
+      const { baseDir: baseDirPath, hasExplicit } = yield* setupBaseDir(baseDir);
       // sudo resets the environment, so a chosen home has to be on the command line.
       const setupCommand = yield* resolveRootCliCommand(
         PreviewBrowserHost.SETUP_SUBCOMMAND,
-        Option.isSome(baseDir) || env.T3ZH_HOME !== undefined ? ["--base-dir", baseDirPath] : [],
+        hasExplicit ? ["--base-dir", baseDirPath] : [],
       );
       // Root, unless sudo came from another user, is likely the server's own account.
       const rootWarning =

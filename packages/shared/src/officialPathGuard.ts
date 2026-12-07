@@ -32,6 +32,98 @@ export class OfficialDataPathConflictError extends Schema.TaggedError<OfficialDa
   }
 }
 
+export class EnvVarCaseConflictError extends Schema.TaggedError<EnvVarCaseConflictError>()(
+  "EnvVarCaseConflictError",
+  {
+    envVarName: Schema.String,
+    conflictingKeys: Schema.Array(Schema.String),
+  },
+) {
+  override get message(): string {
+    return (
+      `T3ZH Studio refused to start because conflicting case variants of ${this.envVarName} are set ` +
+      `(${this.conflictingKeys.join(", ")}). Remove the duplicate variable or set them to the same value.`
+    );
+  }
+}
+
+export function findPlatformEnvVarKeys(
+  env: Readonly<Record<string, string | undefined>>,
+  names: ReadonlyArray<string>,
+  platform: NodeJS.Platform,
+): ReadonlyArray<string> {
+  if (platform !== "win32") {
+    return names.filter((name) => Object.prototype.hasOwnProperty.call(env, name));
+  }
+  const lowered = new Set(names.map((name) => name.toLowerCase()));
+  return Object.keys(env).filter((key) => lowered.has(key.toLowerCase()));
+}
+
+export function stripPlatformEnvVars(
+  env: Readonly<Record<string, string | undefined>>,
+  names: ReadonlyArray<string>,
+  platform: NodeJS.Platform,
+): Record<string, string | undefined> {
+  const lowered =
+    platform === "win32" ? new Set(names.map((name) => name.toLowerCase())) : new Set(names);
+  const result: Record<string, string | undefined> = {};
+  for (const [key, value] of Object.entries(env)) {
+    const compareKey = platform === "win32" ? key.toLowerCase() : key;
+    if (lowered.has(compareKey)) continue;
+    result[key] = value;
+  }
+  return result;
+}
+
+export function readPlatformEnvVarSync(
+  env: Readonly<Record<string, string | undefined>>,
+  name: string,
+  platform: NodeJS.Platform,
+):
+  | { readonly ok: true; readonly value: string | undefined }
+  | { readonly ok: false; readonly error: EnvVarCaseConflictError } {
+  if (platform !== "win32") {
+    const raw = env[name];
+    const trimmed = raw?.trim();
+    return { ok: true, value: trimmed && trimmed.length > 0 ? trimmed : undefined };
+  }
+
+  const target = name.toLowerCase();
+  const matches: Array<readonly [string, string]> = [];
+  for (const [key, value] of Object.entries(env)) {
+    if (key.toLowerCase() !== target || value === undefined) continue;
+    matches.push([key, value.trim()]);
+  }
+
+  if (matches.length === 0) {
+    return { ok: true, value: undefined };
+  }
+
+  const distinctValues = new Set(matches.map(([, value]) => value));
+  if (distinctValues.size > 1) {
+    return {
+      ok: false,
+      error: new EnvVarCaseConflictError({
+        envVarName: name,
+        conflictingKeys: matches.map(([key]) => key),
+      }),
+    };
+  }
+
+  const resolved = matches[0]![1];
+  return { ok: true, value: resolved.length > 0 ? resolved : undefined };
+}
+
+export const readPlatformEnvVar = (
+  env: Readonly<Record<string, string | undefined>>,
+  name: string,
+  platform: NodeJS.Platform,
+): Effect.Effect<string | undefined, EnvVarCaseConflictError> =>
+  Effect.suspend(() => {
+    const result = readPlatformEnvVarSync(env, name, platform);
+    return result.ok ? Effect.succeed(result.value) : Effect.fail(result.error);
+  });
+
 export interface OfficialProtectedPath {
   readonly label: string;
   readonly path: string;
@@ -251,7 +343,8 @@ export function resolveDefaultAppDataDirectory(input: {
   readonly joinPath: (first: string, ...segments: string[]) => string;
 }): string {
   if (input.platform === "win32") {
-    const appData = input.env.APPDATA?.trim();
+    const appDataResult = readPlatformEnvVarSync(input.env, "APPDATA", "win32");
+    const appData = appDataResult.ok ? appDataResult.value : input.env.APPDATA?.trim();
     return appData && appData.length > 0
       ? appData
       : input.joinPath(input.homeDirectory, "AppData", "Roaming");

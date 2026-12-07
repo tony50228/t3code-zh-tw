@@ -1,6 +1,5 @@
 import { PositiveInt } from "@t3tools/contracts";
 import * as Clock from "effect/Clock";
-import * as Config from "effect/Config";
 import * as Console from "effect/Console";
 import * as DateTime from "effect/DateTime";
 import * as Duration from "effect/Duration";
@@ -12,8 +11,13 @@ import { Command, Flag } from "effect/cli";
 
 import * as ServerConfig from "../config.ts";
 import { streamTraceFileLines, toRotatedTracePaths } from "../diagnostics/TraceDiagnostics.ts";
-import { resolveBaseDir } from "../os-jank.ts";
-import { baseDirFlag, DurationFromString, traceFileConfig, traceMaxFilesConfig } from "./config.ts";
+import {
+  baseDirFlag,
+  DurationFromString,
+  resolveSafeBaseDir,
+  traceFileConfig,
+  traceMaxFilesConfig,
+} from "./config.ts";
 
 const decodeTraceSpanLine = Schema.decodeUnknownOption(
   Schema.fromJsonString(
@@ -192,10 +196,10 @@ const traceSummaryCommand = Command.make("summary", {
   Command.withHandler(
     Effect.fn("cli.trace.summary")(function* (flags) {
       const fs = yield* FileSystem.FileSystem;
-      const envHome = yield* Config.String("T3ZH_HOME").pipe(Config.option);
-      const baseDir = yield* resolveBaseDir(
-        Option.getOrUndefined(Option.orElse(flags.baseDir, () => envHome)),
-      );
+      const { baseDir } = yield* resolveSafeBaseDir({
+        explicitBaseDir: Option.getOrUndefined(flags.baseDir),
+        stateSubdirs: ["userdata"],
+      });
       const traceFilePath =
         (yield* traceFileConfig) ??
         (yield* ServerConfig.deriveServerPaths(baseDir, undefined)).serverTracePath;

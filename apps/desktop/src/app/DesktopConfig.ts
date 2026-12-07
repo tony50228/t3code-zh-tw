@@ -1,6 +1,8 @@
+import * as HostProcess from "@t3tools/shared/HostProcess";
 import { OtlpHeadersFromString, OtlpProtocol } from "@t3tools/shared/observability";
 import * as Config from "effect/Config";
 import * as ConfigProvider from "effect/ConfigProvider";
+import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 
 const trimNonEmptyOption = (value: string): Option.Option<string> => {
@@ -66,4 +68,7 @@ export const DesktopConfig = Config.all({
 });
 
 export const layerTest = (env: Readonly<Record<string, string | undefined>>) =>
-  ConfigProvider.layer(ConfigProvider.fromEnv({ env: compactEnv(env) }));
+  Layer.mergeAll(
+    ConfigProvider.layer(ConfigProvider.fromEnv({ env: compactEnv(env) })),
+    Layer.succeed(HostProcess.Environment, env),
+  );

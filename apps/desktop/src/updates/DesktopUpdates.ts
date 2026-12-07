@@ -277,7 +277,7 @@ function summarizeCause(cause: unknown, depth: number): string {
   return `${errorTag(cause)}${code}${message}${nested}`;
 }
 
-export function describeUpdateErrorCause(cause: unknown): string {
+function describeUpdateErrorCause(cause: unknown): string {
   try {
     return summarizeCause(cause, 0)
       .slice(0, 1024)

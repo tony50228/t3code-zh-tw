@@ -2,6 +2,7 @@ import * as HostProcess from "@t3tools/shared/HostProcess";
 import * as NetService from "@t3tools/shared/Net";
 import {
   assertSafeT3zhDataPath,
+  readPlatformEnvVar,
   resolveDefaultAppDataDirectory,
 } from "@t3tools/shared/officialPathGuard";
 import { isWildcardHost, normalizeHostname } from "@t3tools/shared/hostClassification";
@@ -261,6 +262,89 @@ const resolveOptionPrecedence = <Value>(
   ...values: ReadonlyArray<Option.Option<Value>>
 ): Option.Option<Value> => Option.firstSomeOf(values);
 
+export const resolveCliHomeEnv = Effect.fn("config.resolveCliHomeEnv")(function* () {
+  const platform = yield* HostProcess.Platform;
+  const processEnv = yield* HostProcess.Environment;
+  const configT3Home = yield* Config.String("T3ZH_HOME").pipe(
+    Config.option,
+    Config.map(Option.map((value) => value.trim())),
+    Config.map(Option.filter((value) => value.length > 0)),
+    Config.map(Option.getOrUndefined),
+  );
+  const configAmbientOfficialT3Home = yield* Config.String("T3CODE_HOME").pipe(
+    Config.option,
+    Config.map(Option.map((value) => value.trim())),
+    Config.map(Option.filter((value) => value.length > 0)),
+    Config.map(Option.getOrUndefined),
+  );
+  const t3Home = yield* readPlatformEnvVar(processEnv, "T3ZH_HOME", platform).pipe(
+    Effect.map((value) => value ?? configT3Home),
+    Effect.mapError((error) => new CliError.UserError({ cause: error.message })),
+  );
+  const ambientOfficialT3Home = yield* readPlatformEnvVar(processEnv, "T3CODE_HOME", platform).pipe(
+    Effect.map((value) => value ?? configAmbientOfficialT3Home),
+    Effect.mapError((error) => new CliError.UserError({ cause: error.message })),
+  );
+  return { t3Home, ambientOfficialT3Home };
+});
+
+export const resolveSafeBaseDir = Effect.fn("config.resolveSafeBaseDir")(function* (input: {
+  readonly explicitBaseDir?: string | undefined;
+  readonly fallbackBaseDir?: string | undefined;
+  readonly skipEnvT3Home?: boolean | undefined;
+  readonly stateSubdirs?: ReadonlyArray<"userdata" | "dev"> | undefined;
+}) {
+  const path = yield* Path.Path;
+  const homeDirectory = yield* HostProcess.HomeDirectory;
+  const platform = yield* HostProcess.Platform;
+  const processEnv = yield* HostProcess.Environment;
+  const { t3Home, ambientOfficialT3Home } = yield* resolveCliHomeEnv();
+
+  const trimmedExplicit = input.explicitBaseDir?.trim();
+  const explicit =
+    trimmedExplicit && trimmedExplicit.length > 0
+      ? trimmedExplicit
+      : input.skipEnvT3Home
+        ? undefined
+        : t3Home;
+  const candidateRaw = explicit ?? input.fallbackBaseDir;
+  const baseDir = yield* resolveBaseDir(candidateRaw);
+  const appDataDirectory = resolveDefaultAppDataDirectory({
+    homeDirectory,
+    platform,
+    env: processEnv,
+    joinPath: path.join,
+  });
+
+  yield* assertSafeT3zhDataPath({
+    label: "baseDir",
+    candidatePath: baseDir,
+    homeDirectory,
+    appDataDirectory,
+    platform,
+    ambientT3CodeHome: ambientOfficialT3Home,
+  }).pipe(Effect.mapError((error) => new CliError.UserError({ cause: error.message })));
+
+  const stateSubdirs = input.stateSubdirs ?? ["userdata"];
+  for (const subdir of stateSubdirs) {
+    yield* assertSafeT3zhDataPath({
+      label: "stateDir",
+      candidatePath: path.join(baseDir, subdir),
+      homeDirectory,
+      appDataDirectory,
+      platform,
+      ambientT3CodeHome: ambientOfficialT3Home,
+    }).pipe(Effect.mapError((error) => new CliError.UserError({ cause: error.message })));
+  }
+
+  return {
+    baseDir,
+    hasExplicitBaseDir: explicit !== undefined,
+    t3Home,
+    ambientOfficialT3Home,
+  };
+});
+
 const loadPersistedObservabilitySettings = Effect.fn(function* (settingsPath: string) {
   const fs = yield* FileSystem.FileSystem;
   const exists = yield* fs.exists(settingsPath).pipe(Effect.orElseSucceed(() => false));
@@ -327,19 +411,15 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   );
   const devAuthToken =
     mode === "web" && devUrl !== undefined ? yield* DevAuthTokenConfig : undefined;
-  const explicitBaseDir = resolveOptionPrecedence(
-    normalizedFlags.baseDir,
-    Option.fromUndefinedOr(env.t3Home),
-  ).pipe(Option.filter((value) => value.trim().length > 0));
-  const baseDir = yield* resolveBaseDir(
-    Option.getOrUndefined(
-      resolveOptionPrecedence(explicitBaseDir, Option.fromUndefinedOr(bootstrap?.t3Home)),
-    ),
-  );
+  const { baseDir, hasExplicitBaseDir, ambientOfficialT3Home } = yield* resolveSafeBaseDir({
+    explicitBaseDir: Option.getOrUndefined(normalizedFlags.baseDir),
+    fallbackBaseDir: bootstrap?.t3Home,
+    stateSubdirs: [],
+  });
   const rawCwd = Option.getOrElse(normalizedFlags.cwd, () => process.cwd());
   const cwd = path.resolve(yield* expandHomePath(rawCwd.trim()));
   const derivedPaths = yield* ServerConfig.deriveServerPaths(baseDir, devUrl, {
-    baseDirIsExplicit: Option.isSome(explicitBaseDir),
+    baseDirIsExplicit: hasExplicitBaseDir,
   });
   const homeDirectory = yield* HostProcess.HomeDirectory;
   const platform = yield* HostProcess.Platform;
@@ -351,25 +431,13 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
     joinPath: path.join,
   });
   yield* assertSafeT3zhDataPath({
-    label: "baseDir",
-    candidatePath: baseDir,
+    label: "stateDir",
+    candidatePath: derivedPaths.stateDir,
     homeDirectory,
     appDataDirectory,
     platform,
-    ambientT3CodeHome: env.ambientOfficialT3Home,
-  }).pipe(
-    Effect.andThen(
-      assertSafeT3zhDataPath({
-        label: "stateDir",
-        candidatePath: derivedPaths.stateDir,
-        homeDirectory,
-        appDataDirectory,
-        platform,
-        ambientT3CodeHome: env.ambientOfficialT3Home,
-      }),
-    ),
-    Effect.mapError((error) => new CliError.UserError({ cause: error.message })),
-  );
+    ambientT3CodeHome: ambientOfficialT3Home,
+  }).pipe(Effect.mapError((error) => new CliError.UserError({ cause: error.message })));
   // An interactive CLI must not start over a discovered server. Lifetime locking
   // and supervisor handoff are separate; this preflight cannot arbitrate two starts.
   if (options?.rejectRunningServer && mode === "web") {

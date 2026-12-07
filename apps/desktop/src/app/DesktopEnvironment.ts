@@ -4,12 +4,19 @@ import type {
   DesktopRuntimeArch,
   DesktopRuntimeInfo,
 } from "@t3tools/contracts";
+import * as HostProcess from "@t3tools/shared/HostProcess";
+import {
+  readPlatformEnvVar,
+  type EnvVarCaseConflictError,
+} from "@t3tools/shared/officialPathGuard";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
+import * as SchemaIssue from "effect/SchemaIssue";
 
 import * as DesktopAppSettings from "../settings/DesktopAppSettings.ts";
 import * as DesktopConfig from "./DesktopConfig.ts";
@@ -142,26 +149,54 @@ function resolveDesktopRuntimeInfo(input: {
   };
 }
 
+const toConfigError = (error: EnvVarCaseConflictError): Config.ConfigError =>
+  new Config.ConfigError(
+    new Schema.SchemaError(
+      new SchemaIssue.InvalidValue({
+        message: error.message,
+      }),
+    ),
+  );
+
 const make = Effect.fn("desktop.environment.make")(function* (
   input: MakeDesktopEnvironmentInput,
 ): Effect.fn.Return<DesktopEnvironment["Service"], Config.ConfigError, Path.Path> {
   const path = yield* Path.Path;
   const config = yield* DesktopConfig.DesktopConfig;
+  const hostEnv = yield* HostProcess.Environment;
+  const t3Home = yield* readPlatformEnvVar(hostEnv, "T3ZH_HOME", input.platform).pipe(
+    Effect.map((value) => Option.orElse(Option.fromUndefinedOr(value), () => config.t3Home)),
+    Effect.mapError(toConfigError),
+  );
+  const ambientOfficialT3Home = yield* readPlatformEnvVar(
+    hostEnv,
+    "T3CODE_HOME",
+    input.platform,
+  ).pipe(
+    Effect.map((value) =>
+      Option.orElse(Option.fromUndefinedOr(value), () => config.ambientOfficialT3Home),
+    ),
+    Effect.mapError(toConfigError),
+  );
+  const appDataFromEnv = yield* readPlatformEnvVar(hostEnv, "APPDATA", input.platform).pipe(
+    Effect.map((value) =>
+      Option.orElse(Option.fromUndefinedOr(value), () => config.appDataDirectory),
+    ),
+    Effect.mapError(toConfigError),
+  );
   const homeDirectory = input.homeDirectory;
   const devServerUrl = config.devServerUrl;
   const isDevelopment = Option.isSome(devServerUrl);
   const appDataDirectory =
     input.platform === "win32"
-      ? Option.getOrElse(config.appDataDirectory, () =>
-          path.join(homeDirectory, "AppData", "Roaming"),
-        )
+      ? Option.getOrElse(appDataFromEnv, () => path.join(homeDirectory, "AppData", "Roaming"))
       : input.platform === "darwin"
         ? path.join(homeDirectory, "Library", "Application Support")
         : Option.getOrElse(config.xdgConfigHome, () => path.join(homeDirectory, ".config"));
   const baseDir = resolveDesktopBaseDir({
     homeDirectory,
     joinPath: path.join,
-    t3Home: config.t3Home,
+    t3Home,
   });
   const rootDir = path.resolve(input.dirname, "../../..");
   const appRoot = input.isPackaged ? input.appPath : rootDir;
@@ -178,7 +213,7 @@ const make = Effect.fn("desktop.environment.make")(function* (
     baseDir,
     isDevelopment,
     joinPath: path.join,
-    t3Home: config.t3Home,
+    t3Home,
   });
   const linuxApplicationsDir = path.join(
     Option.getOrElse(config.xdgDataHome, () => path.join(homeDirectory, ".local", "share")),
@@ -198,7 +233,7 @@ const make = Effect.fn("desktop.environment.make")(function* (
     resourcesPath,
     homeDirectory,
     appDataDirectory,
-    ambientOfficialT3Home: config.ambientOfficialT3Home,
+    ambientOfficialT3Home,
     baseDir,
     stateDir,
     desktopSettingsPath: path.join(stateDir, "desktop-settings.json"),

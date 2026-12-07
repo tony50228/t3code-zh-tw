@@ -1,3 +1,4 @@
+import { readPlatformEnvVarSync } from "@t3tools/shared/officialPathGuard";
 import { fromLenientJson } from "@t3tools/shared/schemaJson";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
@@ -20,6 +21,7 @@ interface EarlyDesktopSettingsInput {
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
   readonly readFileString: (path: string) => string;
+  readonly platform?: NodeJS.Platform;
 }
 
 type EarlyLinuxElectronOptionsInput = EarlyDesktopSettingsInput;
@@ -54,8 +56,15 @@ function resolveEarlyDesktopSettingsPath(input: {
   readonly env: NodeJS.ProcessEnv;
   readonly homeDirectory: string;
   readonly joinPath: JoinPath;
+  readonly platform?: NodeJS.Platform;
 }): string {
-  const t3Home = Option.fromUndefinedOr(input.env.T3ZH_HOME);
+  // oxlint-disable-next-line t3code/no-global-process-runtime -- Pre-ready startup runs before HostProcess is wired.
+  const platform = input.platform ?? process.platform;
+  const t3HomeResult = readPlatformEnvVarSync(input.env, "T3ZH_HOME", platform);
+  if (!t3HomeResult.ok) {
+    throw t3HomeResult.error;
+  }
+  const t3Home = Option.fromUndefinedOr(t3HomeResult.value);
   const baseDir = resolveDesktopBaseDir({
     homeDirectory: input.homeDirectory,
     joinPath: input.joinPath,
